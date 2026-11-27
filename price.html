@@ -174,7 +174,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-brand-red/40">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="text-white font-bold text-sm sm:text-base">一般エントリー</span>
+                  <span class="text-white font-bold text-sm sm:text-base">基本エントリー</span>
                   <span class="bg-brand-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded">必須</span>
                 </div>
                 <p class="text-gray-400 text-xs mt-1">展示スペース 1枠 ＋ ドライバー入場料込</p>
@@ -258,21 +258,32 @@
       </section>
 
       <!-- 注意事項 -->
-      <div class="bg-black/40 border border-white/10 rounded-2xl p-4 sm:p-5 text-xs text-gray-400 space-y-1.5 leading-relaxed">
-        <div class="text-white font-bold mb-1 flex items-center gap-1.5">
+      <div class="bg-black/40 border border-white/10 rounded-2xl p-4 sm:p-6 space-y-3">
+        <div class="text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
           <i class="fa-solid fa-triangle-exclamation text-brand-red"></i>
           <span>注意事項</span>
         </div>
-        <p>※ 富士スピードウェイの入場料が別途発生致します。</p>
-        <p>※ 料金やエントリー枠の仕様は予告なく変更となる場合がございます。最新情報は当サイトまたは公式LINEをご確認ください。</p>
-        <p>※ 車両エントリーは先着順・定員に達し次第受付終了となります。</p>
+
+        <!-- 強調ボックス：富士スピードウェイ入場料 -->
+        <div class="bg-brand-red/15 border border-brand-red/60 rounded-xl p-3.5 sm:p-4 flex items-center gap-3 shadow-[0_0_20px_rgba(255,20,56,0.18)]">
+          <span class="bg-brand-red text-white text-[10px] sm:text-xs font-black px-2 py-0.5 rounded shrink-0 tracking-wider">重要</span>
+          <p class="text-white font-black text-xs sm:text-base leading-snug">
+            ※ 富士スピードウェイの入場料が<span class="text-brand-red underline decoration-brand-red/70 underline-offset-4">別途発生致します</span>。
+          </p>
+        </div>
+
+        <div class="text-xs text-gray-400 space-y-1.5 leading-relaxed pt-0.5">
+          <p class="text-gray-200 font-bold">※ エントリー及び参加費のご入金締切日は <span class="text-brand-red">2027年1月22日 (金)</span> となります。</p>
+          <p>※ 料金やエントリー枠の仕様は予告なく変更となる場合がございます。最新情報は当サイトまたは公式LINEをご確認ください。</p>
+          <p>※ 車両エントリーは先着順・定員に達し次第受付終了となります。</p>
+        </div>
       </div>
 
-      <!-- MC kenji（毛ん痔）注記セクション[cite: 8] -->
+      <!-- MC kenji（毛ん痔）注記セクション -->
       <div class="relative bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row items-center gap-5 sm:gap-6 overflow-hidden">
         <div class="absolute -right-16 -top-16 w-48 h-48 bg-brand-red/10 blur-3xl rounded-full pointer-events-none"></div>
         
-        <!-- 切り抜き画像枠[cite: 8] -->
+        <!-- 切り抜き画像枠 -->
         <div class="relative shrink-0 w-28 h-28 sm:w-36 sm:h-36 overflow-hidden bg-black/60 border border-white/15 rounded-full flex items-center justify-center p-1 shadow-[0_0_20px_rgba(255,20,56,0.2)]">
           <img 
             src="images/cutout-man.jpg" 
@@ -291,7 +302,7 @@
         </div>
       </div>
 
-      <!-- 公式LINEボタン[cite: 1] -->
+      <!-- 公式LINEボタン -->
       <div class="text-center pt-4">
         <p class="text-xs sm:text-sm text-gray-400 mb-3">エントリーや出展に関するお問い合わせは公式LINEまで</p>
         <a 

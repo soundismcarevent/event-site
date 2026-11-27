@@ -62,7 +62,7 @@
     /* フォームiframe用のレスポンシブ高さ制御 */
     .form-iframe {
       width: 100%;
-      height: 1650px; /* PC用表示の高さ */
+      height: 1720px;
       border: none;
       background: transparent;
       display: block;
@@ -70,8 +70,7 @@
     }
     @media (max-width: 640px) {
       .form-iframe {
-        /* スマホ用：各項目が縦並びになり長くなるため拡張し、内側スクロールを解消 */
-        height: 2250px;
+        height: 1850px; /* スマホ時の折り返し・入力欄縦並びに対応 */
       }
     }
   </style>
@@ -108,13 +107,30 @@
   <!-- メインコンテンツ -->
   <main class="flex-grow pt-28 sm:pt-36 pb-16 px-2 sm:px-4 max-w-4xl mx-auto w-full">
     <!-- ENTRY INFORMATION 見出し -->
-    <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between">
+    <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between px-2 sm:px-0">
       <div class="flex items-center gap-2.5 sm:gap-3">
         <h1 class="font-headline text-3xl sm:text-4xl tracking-wider text-white">
           <span class="text-brand-red">ENTRY</span> INFORMATION
         </h1>
       </div>
       <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">REGISTRATION</span>
+    </div>
+
+    <!-- エントリー＆入金締切案内バナー -->
+    <div class="mx-2 sm:mx-0 mb-6 sm:mb-8 bg-brand-card border border-brand-red/60 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(255,20,56,0.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-red/15 border border-brand-red/40 flex items-center justify-center text-brand-red shrink-0">
+          <i class="fa-regular fa-calendar-check text-lg"></i>
+        </div>
+        <div>
+          <span class="text-[10px] sm:text-xs font-bold text-brand-red tracking-widest uppercase block">DEADLINE // 受付・ご入金期日</span>
+          <p class="text-white font-bold text-xs sm:text-sm mt-0.5">エントリー及び参加費のご入金締切</p>
+        </div>
+      </div>
+      <div class="bg-black/60 border border-white/10 px-4 py-2 rounded-xl text-center sm:text-right shrink-0">
+        <span class="text-lg sm:text-2xl font-black text-white font-mono tracking-wide">2027.01.22</span>
+        <span class="text-xs sm:text-sm font-bold text-brand-red ml-1">(金) 必着</span>
+      </div>
     </div>
 
     <!-- GASエントリーフォーム埋め込みコンテナ -->

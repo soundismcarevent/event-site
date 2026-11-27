@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOUND-ISM 2027 | サウンドイズム @ 富士スピードウェイ</title>
+  <title>SOUND-ISM 2027 | サウンドイズム @ 富士スピードウェイ ジムカーナコース</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -138,8 +138,8 @@
         </span>
         <div class="h-0.5 w-8 bg-gradient-to-l from-transparent to-brand-red"></div>
       </div>
-      <div class="text-[10px] sm:text-xs font-mono font-bold tracking-[0.4em] text-brand-red uppercase mt-2">
-        FUJI SPEEDWAY
+      <div class="text-[10px] sm:text-xs font-mono font-bold tracking-[0.3em] text-brand-red uppercase mt-2">
+        FUJI SPEEDWAY GYMKHANA COURSE
       </div>
     </div>
   </div>
@@ -207,14 +207,14 @@
     </div>
 
     <!-- 日程＆ロケーション メイン表示 -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-6 mt-3 sm:mt-4 text-sm sm:text-base md:text-lg font-bold tracking-wide w-full max-w-lg">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 mt-3 sm:mt-4 text-xs sm:text-base md:text-lg font-bold tracking-wide w-full max-w-2xl">
       <div class="w-full sm:w-auto flex items-center justify-center gap-2 bg-black/85 px-4 sm:px-5 py-2.5 rounded-xl border border-white/15 backdrop-blur-md whitespace-nowrap">
-        <i class="fa-regular fa-calendar-days text-brand-red text-lg sm:text-xl"></i>
+        <i class="fa-regular fa-calendar-days text-brand-red text-base sm:text-xl"></i>
         <span class="text-white font-montserrat">2027.02.14 <span class="text-brand-red">SUN</span></span>
       </div>
-      <div class="w-full sm:w-auto flex items-center justify-center gap-2 bg-black/85 px-4 sm:px-5 py-2.5 rounded-xl border border-white/15 backdrop-blur-md whitespace-nowrap">
-        <i class="fa-solid fa-flag-checkered text-brand-red text-lg sm:text-xl"></i>
-        <span class="text-gray-200">静岡県 富士スピードウェイ</span>
+      <div class="w-full sm:w-auto flex items-center justify-center gap-2 bg-black/85 px-4 sm:px-5 py-2.5 rounded-xl border border-white/15 backdrop-blur-md">
+        <i class="fa-solid fa-flag-checkered text-brand-red text-base sm:text-xl shrink-0"></i>
+        <span class="text-gray-200">静岡県 富士スピードウェイ ジムカーナコース</span>
       </div>
     </div>
 
@@ -268,8 +268,85 @@
     </div>
   </section>
 
+  <!-- 開催時間・搬入スケジュール（EVENT TIMELINE）セクション -->
+  <section id="hours" class="max-w-5xl mx-auto px-4 pt-4 pb-6">
+    <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <h2 class="font-headline text-2xl md:text-3xl tracking-wider text-white">
+          EVENT <span class="text-brand-red">HOURS</span>
+        </h2>
+        <span class="text-[11px] sm:text-xs font-bold text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded tracking-widest uppercase">
+          開催・搬入時間
+        </span>
+      </div>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">2027.02.14 TIMELINE</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      <!-- 1. 搬入 -->
+      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <span>搬入時間</span>
+          </span>
+          <span class="text-[10px] font-mono text-gray-500">LOAD IN</span>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-black text-white font-mono tracking-tight">7:00 ～ 8:30</div>
+          <p class="text-[11px] sm:text-xs text-brand-red font-bold mt-1">※極力 8:00 までの搬入にご協力ください</p>
+        </div>
+      </div>
+
+      <!-- 2. 開始時間 -->
+      <div class="bg-brand-card border border-brand-red/50 hover:border-brand-red transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
+            <i class="fa-solid fa-play"></i>
+            <span>開始時間</span>
+          </span>
+          <span class="text-[10px] font-mono text-gray-500">START</span>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-wide">9:00</div>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-1">イベント本編スタート</p>
+        </div>
+      </div>
+
+      <!-- 3. 終了時間 -->
+      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
+            <i class="fa-solid fa-flag-checkered"></i>
+            <span>終了時間</span>
+          </span>
+          <span class="text-[10px] font-mono text-gray-500">CLOSE</span>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-wide">16:30</div>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-1">全プログラム終了予定</p>
+        </div>
+      </div>
+
+      <!-- 4. 完全撤収 -->
+      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
+            <i class="fa-solid fa-door-open"></i>
+            <span>完全撤収</span>
+          </span>
+          <span class="text-[10px] font-mono text-gray-500">LOAD OUT</span>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-wide">18:00</div>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-1">会場エリア完全退場</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 主催（ORGANIZER）セクション -->
-  <section class="max-w-5xl mx-auto px-4 pt-8 pb-4">
+  <section class="max-w-5xl mx-auto px-4 pt-6 pb-4">
     <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between">
       <div class="flex items-center gap-2.5 sm:gap-3">
         <h2 class="font-headline text-2xl md:text-3xl tracking-wider text-white">
@@ -283,17 +360,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-      <!-- 1. TOP STAGE -->
-      <div class="bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
-        <img 
-          src="images/organizer-topstage.png" 
-          alt="TOP STAGE" 
-          class="max-h-14 sm:max-h-16 w-auto max-w-full object-contain group-hover:scale-105 transition duration-300"
-          onerror="this.onerror=null; this.src='images/organizer-topstage.PNG'; this.onerror=function(){this.src='images/IMG_0397.PNG'; this.onerror=function(){this.src='images/IMG_0397.png';};};"
-        />
-      </div>
-
-      <!-- 2. East Blast -->
+      <!-- 1. East Blast（PC左・スマホ上） -->
       <div class="bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
         <img 
           src="images/organizer-eastblast.png" 
@@ -303,13 +370,23 @@
         />
       </div>
 
-      <!-- 3. QUAD CONTROL -->
+      <!-- 2. QUAD CONTROL（PC中央・スマホ中） -->
       <div class="bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
         <img 
           src="images/organizer-quadcontrol.png" 
           alt="QUAD CONTROL" 
           class="max-h-14 sm:max-h-16 w-auto max-w-full object-contain group-hover:scale-105 transition duration-300"
           onerror="this.onerror=null; this.src='images/organizer-quadcontrol.PNG'; this.onerror=function(){this.src='images/IMG_0399.PNG'; this.onerror=function(){this.src='images/IMG_0399.png';};};"
+        />
+      </div>
+
+      <!-- 3. TOP STAGE（PC右・スマホ下） -->
+      <div class="bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
+        <img 
+          src="images/organizer-topstage.png" 
+          alt="TOP STAGE" 
+          class="max-h-14 sm:max-h-16 w-auto max-w-full object-contain group-hover:scale-105 transition duration-300"
+          onerror="this.onerror=null; this.src='images/organizer-topstage.PNG'; this.onerror=function(){this.src='images/IMG_0397.PNG'; this.onerror=function(){this.src='images/IMG_0397.png';};};"
         />
       </div>
     </div>
@@ -379,9 +456,9 @@
         <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
             <div class="text-[11px] sm:text-xs font-bold text-brand-red uppercase tracking-widest mb-1">Circuit Location</div>
-            <h3 class="text-lg sm:text-xl font-black text-white mb-2 whitespace-nowrap">富士スピードウェイ</h3>
+            <h3 class="text-base sm:text-lg font-black text-white mb-2 leading-snug">富士スピードウェイ<br class="hidden md:inline"> ジムカーナコース</h3>
             <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-              日本を代表するモータースポーツの聖地。大音量サウンドを全力で鳴らし切る広大な特設エリアで開催。
+              日本を代表するモータースポーツの聖地。大音量サウンドを全力で鳴らし切る広大なジムカーナコース特設エリアで開催。
             </p>
           </div>
         </div>
@@ -499,13 +576,13 @@
   <!-- 会場アクセスセクション -->
   <section id="venue" class="max-w-5xl mx-auto px-4 py-8">
     <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl">
-      <div class="h-40 sm:h-64 w-full relative overflow-hidden">
-        <img src="images/S__27754596_0.jpg" alt="Fuji Speedway Venue" class="w-full h-full object-cover">
+      <div class="h-44 sm:h-64 w-full relative overflow-hidden">
+        <img src="images/S__27754596_0.jpg" alt="Fuji Speedway Gymkhana Course" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-black/40"></div>
-        <div class="absolute bottom-3 left-4 sm:bottom-4 sm:left-10">
-          <span class="text-brand-red text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase block mb-0.5 sm:mb-1">OFFICIAL BOOTH & STAGE</span>
-          <h2 class="text-xl sm:text-4xl font-black text-white font-headline tracking-wide leading-tight">
-            FUJI INTERNATIONAL SPEEDWAY
+        <div class="absolute bottom-3 left-4 sm:bottom-5 sm:left-10">
+          <span class="text-brand-red text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase block mb-0.5 sm:mb-1">OFFICIAL VENUE // GYMKHANA COURSE</span>
+          <h2 class="text-xl sm:text-3xl md:text-4xl font-black text-white font-headline tracking-wide leading-tight">
+            FUJI SPEEDWAY <span class="text-brand-red">GYMKHANA COURSE</span>
           </h2>
         </div>
       </div>
@@ -514,7 +591,8 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span class="text-[11px] sm:text-xs text-brand-red font-mono uppercase tracking-widest block font-bold">VENUE ACCESS</span>
-            <p class="text-gray-300 text-xs sm:text-sm mt-0.5">静岡県駿東郡小山町中日向694</p>
+            <p class="text-white font-bold text-sm sm:text-base mt-0.5">静岡県 富士スピードウェイ ジムカーナコース</p>
+            <p class="text-gray-400 text-xs sm:text-sm mt-0.5">〒410-1307 静岡県駿東郡小山町中日向694</p>
           </div>
 
           <button 
@@ -529,13 +607,13 @@
 
         <div class="w-full h-64 sm:h-96 rounded-2xl overflow-hidden border border-white/10 shadow-inner filter grayscale contrast-125 hover:filter-none transition duration-500">
           <iframe 
-            title="Fuji Speedway Map"
+            title="Fuji Speedway Gymkhana Course Map"
             width="100%" 
             height="100%" 
             style="border:0;" 
             loading="lazy" 
             allowfullscreen 
-            src="https://maps.google.com/maps?q=Fuji%20International%20Speedway%20Shizuoka&t=&z=13&ie=UTF8&iwloc=&output=embed">
+            src="https://maps.google.com/maps?q=%E5%AF%8C%E5%A3%AB%E3%82%B9%E3%83%94%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A4%20%E3%82%B8%E3%83%A0%E3%82%AB%E3%83%BC%E3%83%8A%E3%82%B3%E3%83%BC%E3%82%B9&t=&z=15&ie=UTF8&iwloc=&output=embed">
           </iframe>
         </div>
 
@@ -550,16 +628,16 @@
           <div class="bg-black/60 p-4 rounded-xl border border-white/10 backdrop-blur-sm">
             <div class="text-white font-bold flex items-center gap-2 mb-1">
               <i class="fa-solid fa-circle-info text-brand-red"></i>
-              <span>入場ゲート・専用エリア</span>
+              <span>入場ゲート・ジムカーナコース案内</span>
             </div>
-            当イベント特設会場のゲート番号、搬入経路、駐車場割当は後日案内を掲載します。
+            富士スピードウェイ入場後、場内案内標識に沿って「ジムカーナコース」特設エリアへお進みください。
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 運営事務局 お問い合わせセクション[cite: 1] -->
+  <!-- 運営事務局 お問い合わせセクション -->
   <section id="contact" class="max-w-5xl mx-auto px-4 pt-4 pb-14 sm:pb-16">
     <div class="bg-brand-card border border-brand-red/30 rounded-3xl p-5 sm:p-10 shadow-2xl relative overflow-hidden">
       <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-brand-red/10 blur-[80px] rounded-full pointer-events-none"></div>
@@ -670,7 +748,7 @@
     updateCountdown();
 
     function copyAddress() {
-      const addressText = "静岡県駿東郡小山町中日向694 富士スピードウェイ";
+      const addressText = "静岡県駿東郡小山町中日向694 富士スピードウェイ ジムカーナコース";
       const dummyInput = document.createElement("textarea");
       dummyInput.value = addressText;
       document.body.appendChild(dummyInput);
