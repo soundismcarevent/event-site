@@ -186,15 +186,20 @@
       <span class="whitespace-nowrap sm:whitespace-normal">THE NEXT-LEVEL CAR SOUND & BASS FEST</span>
     </div>
 
-    <!-- メインロゴ領域 -->
+    <!-- メインロゴ動画領域 -->
     <div class="relative w-full max-w-3xl mx-auto px-1 sm:px-2 mb-4 group flex flex-col items-center">
       <div class="relative w-full rounded-2xl p-2 bg-gradient-to-b from-black/85 to-black/50 border border-white/20 backdrop-blur-md shadow-2xl overflow-hidden flex justify-center items-center">
-        <img 
-          src="images/hero-logo.PNG" 
-          alt="SOUND-ISM 2027 ロゴ" 
+        <video
+          id="hero-logo-video"
+          src="images/hero-logo.mp4"
+          poster="images/hero-logo.PNG"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
           class="w-full max-w-2xl h-auto block rounded-xl object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]"
-          onerror="this.onerror=null; this.src='images/hero-logo.png'; this.onerror=function(){this.src='images/hero-logo.jpg'; this.onerror=function(){this.src='images/hero-logo.JPG'; this.onerror=function(){this.src='images/IMG_0395.jpg'; this.onerror=function(){this.src='images/logo.png';}};};};"
-        />
+        ></video>
       </div>
 
       <div class="mt-4 flex items-center justify-center gap-3">
@@ -713,10 +718,15 @@
   <script>
     window.addEventListener('load', () => {
       const splash = document.getElementById('opening-splash');
+      const heroVideo = document.getElementById('hero-logo-video');
       setTimeout(() => {
         if (splash) {
           splash.classList.add('fade-out');
           setTimeout(() => splash.remove(), 800);
+        }
+        if (heroVideo) {
+          heroVideo.currentTime = 0;
+          heroVideo.play().catch(() => {});
         }
       }, 1800);
     });
