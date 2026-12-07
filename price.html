@@ -6,7 +6,7 @@
   <title>PRICE | SOUND-ISM 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;500;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,9 +17,9 @@
             brand: {
               red: '#ff1438',
               crimson: '#99001b',
-              dark: '#08080a',
-              card: '#121216',
-              border: '#2a2a35'
+              dark: '#050507',
+              card: '#0e0e13',
+              border: '#24242f'
             }
           },
           fontFamily: {
@@ -34,16 +34,24 @@
   </script>
   <style>
     body {
-      background-color: #08080a;
+      background-color: #050507;
       color: #f3f4f6;
       font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
       word-break: auto-phrase;
     }
-    .halftone-bg {
-      background-image: radial-gradient(rgba(255, 20, 56, 0.15) 1.5px, transparent 1.5px), radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+    .cyber-bg {
+      background-color: #050507;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 20, 56, 0.14) 0%, transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(20, 20, 27, 0.88) 0%, rgba(10, 10, 14, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
     .noise-overlay {
       position: fixed;
@@ -52,7 +60,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 99;
-      opacity: 0.035;
+      opacity: 0.03;
       background: repeating-radial-gradient(#fff 0 0.0001%, #000 0 0.0002%);
       background-size: 200px 200px;
     }
@@ -60,94 +68,103 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="halftone-bg relative min-h-screen selection:bg-brand-red selection:text-white flex flex-col justify-between">
+<body class="cyber-bg relative min-h-screen selection:bg-brand-red selection:text-white flex flex-col justify-between">
 
   <div class="noise-overlay"></div>
 
   <!-- ナビゲーションバー -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/90 border-b border-white/10 px-3 sm:px-8 py-2.5 flex items-center justify-between">
+  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-[#050507]/85 border-b border-white/10 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
     <div class="flex items-center space-x-2 shrink-0">
-      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group">
+      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2.5 group">
         <img 
           src="images/logo.png" 
           alt="SOUND-ISM" 
-          class="h-6 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
+          class="h-6 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           onerror="this.onerror=null; this.src='images/logo.PNG'; this.onerror=function(){this.src='images/logo.jpg'; this.onerror=function(){this.src='images/logo.JPG'; this.onerror=function(){this.src='images/IMG_0394.jpg';}};};"
         />
-        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_10px_rgba(255,20,56,0.5)]">
+        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_12px_rgba(255,20,56,0.6)]">
           2027
         </span>
       </a>
     </div>
     
-    <nav class="flex items-center space-x-3 sm:space-x-5 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
-      <a href="index.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">TOP</a>
-      <a href="news.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">NEWS</a>
-      <a href="price.html" class="text-brand-red hover:text-white transition whitespace-nowrap">PRICE</a>
-      <a href="entry.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">ENTRY</a>
-      <a href="schedule.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">SCHEDULE</a>
+    <nav class="flex items-center space-x-3.5 sm:space-x-6 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
+      <a href="index.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">TOP</a>
+      <a href="news.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">NEWS</a>
+      <a href="price.html" class="relative py-1 text-brand-red transition whitespace-nowrap">
+        PRICE
+        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-brand-red rounded-full shadow-[0_0_8px_#ff1438]"></span>
+      </a>
+      <a href="entry.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">ENTRY</a>
+      <a href="schedule.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">SCHEDULE</a>
     </nav>
   </header>
 
   <!-- メインコンテンツ -->
   <main class="flex-grow pt-28 sm:pt-36 pb-16 px-4 max-w-4xl mx-auto w-full">
     <!-- 見出し -->
-    <div class="border-t border-b border-white/10 py-3 mb-8 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <h1 class="font-headline text-3xl sm:text-4xl tracking-wider text-white">
-          ENTRY <span class="text-brand-red">PRICE</span>
-        </h1>
-        <span class="text-[11px] sm:text-xs font-bold text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded tracking-widest uppercase">
-          料金案内
-        </span>
+    <div class="flex items-end justify-between mb-8 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-8 sm:h-9 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <h1 class="font-headline text-3xl sm:text-4xl md:text-5xl tracking-wider text-white leading-none">
+            ENTRY <span class="text-brand-red">PRICE</span>
+          </h1>
+          <span class="text-[11px] sm:text-xs font-bold text-gray-300 bg-white/[0.06] border border-white/10 px-2.5 py-1 rounded-md tracking-widest uppercase">
+            料金案内
+          </span>
+        </div>
       </div>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">FEES & TICKETS</span>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">FEES & TICKETS</span>
     </div>
 
     <!-- 料金案内セクション -->
-    <div class="space-y-8">
+    <div class="space-y-7 sm:space-y-8">
 
       <!-- 1. 一般入場・同乗者・駐車 -->
-      <section class="bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-7 shadow-xl">
-        <div class="flex items-center gap-2 mb-4 pb-2 border-b border-white/10">
-          <i class="fa-solid fa-users text-brand-red text-lg"></i>
+      <section class="glass-panel border border-white/10 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent"></div>
+        <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-white/10">
+          <div class="w-8 h-8 rounded-lg bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red">
+            <i class="fa-solid fa-users text-sm"></i>
+          </div>
           <h2 class="text-lg sm:text-xl font-bold text-white">一般入場・同乗者</h2>
         </div>
 
         <div class="space-y-3">
           <!-- 項目 1: 一般来場者 -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
             <div>
               <span class="text-white font-bold text-sm sm:text-base block">一般来場者</span>
               <p class="text-gray-400 text-xs mt-0.5">当日イベント観覧自由</p>
               <p class="text-brand-red text-[11px] font-bold mt-1">※当日現地にてお支払いください</p>
             </div>
-            <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+            <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
               <span class="text-xl sm:text-2xl font-black text-white font-mono">¥1,000</span>
               <span class="text-xs text-gray-400 ml-1">/ 名 (税込)</span>
             </div>
           </div>
 
           <!-- 項目 2: 同乗者 -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
             <div>
               <span class="text-white font-bold text-sm sm:text-base block">同乗者</span>
               <p class="text-gray-400 text-xs mt-0.5">エントリー車両の同乗者向け</p>
               <p class="text-brand-red text-[11px] font-bold mt-1">※当日現地にてお支払いください</p>
             </div>
-            <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+            <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
               <span class="text-xl sm:text-2xl font-black text-white font-mono">¥1,000</span>
               <span class="text-xs text-gray-400 ml-1">/ 名 (税込)</span>
             </div>
           </div>
 
           <!-- 項目 3: 駐車 -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
             <div>
               <span class="text-white font-bold text-sm sm:text-base block">駐車</span>
               <p class="text-brand-red text-[11px] font-bold mt-1">※当日現地にてお支払いください</p>
             </div>
-            <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+            <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
               <span class="text-xl sm:text-2xl font-black text-white font-mono">¥500</span>
               <span class="text-xs text-gray-400 ml-1">/ 台 (税込)</span>
             </div>
@@ -156,9 +173,12 @@
       </section>
 
       <!-- 2. 車両エントリー -->
-      <section class="bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-7 shadow-xl">
-        <div class="flex items-center gap-2 mb-4 pb-2 border-b border-white/10">
-          <i class="fa-solid fa-car text-brand-red text-lg"></i>
+      <section class="glass-panel border border-white/10 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red to-transparent"></div>
+        <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-white/10">
+          <div class="w-8 h-8 rounded-lg bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red">
+            <i class="fa-solid fa-car text-sm"></i>
+          </div>
           <h2 class="text-lg sm:text-xl font-bold text-white">車両エントリー</h2>
         </div>
 
@@ -166,20 +186,20 @@
           
           <!-- メインカテゴリー -->
           <div>
-            <div class="flex items-center gap-2 mb-3">
-              <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase">メインカテゴリー</span>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="bg-brand-red text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md tracking-widest uppercase">メインカテゴリー</span>
               <span class="text-xs text-gray-400">車両エントリーに必須となります</span>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-brand-red/40">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-brand-red/15 via-black/60 to-black/60 border border-brand-red/50 shadow-[0_0_25px_rgba(255,20,56,0.12)]">
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-white font-bold text-sm sm:text-base">基本エントリー</span>
-                  <span class="bg-brand-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded">必須</span>
+                  <span class="bg-brand-red text-white text-[9px] font-bold px-2 py-0.5 rounded-md">必須</span>
                 </div>
-                <p class="text-gray-400 text-xs mt-1">展示スペース 1枠 ＋ ドライバー入場料込</p>
+                <p class="text-gray-300 text-xs mt-1">展示スペース 1枠 ＋ ドライバー入場料込</p>
               </div>
-              <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+              <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
                 <span class="text-xl sm:text-2xl font-black text-brand-red font-mono">¥10,000</span>
                 <span class="text-xs text-gray-400 ml-1">/ 台 (税込)</span>
               </div>
@@ -188,55 +208,55 @@
 
           <!-- サブカテゴリー -->
           <div>
-            <div class="flex items-center gap-2 mb-3">
-              <span class="bg-white/10 text-gray-200 text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase">サブカテゴリー</span>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="bg-white/10 text-gray-200 text-[10px] font-bold px-2.5 py-0.5 rounded-md tracking-widest uppercase">サブカテゴリー</span>
               <span class="text-xs text-gray-400">各種コンテスト・トーナメントへの追加エントリー</span>
             </div>
 
             <div class="space-y-3">
               <!-- 音圧バトルトーナメント -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
                 <div>
                   <span class="text-white font-bold text-sm sm:text-base block">音圧バトルトーナメント</span>
                   <p class="text-gray-400 text-xs mt-0.5">1 on 1の音圧バトルトーナメント</p>
                 </div>
-                <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+                <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
                   <span class="text-xl sm:text-2xl font-black text-white font-mono">¥5,000</span>
                   <span class="text-xs text-gray-400 ml-1">/ 台 (税込)</span>
                 </div>
               </div>
 
               <!-- クールサウンドバトルトーナメント -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
                 <div>
                   <span class="text-white font-bold text-sm sm:text-base block">クールサウンドバトルトーナメント</span>
                   <p class="text-gray-500 text-xs mt-0.5">詳細後日公開</p>
                 </div>
-                <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+                <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
                   <span class="text-xl sm:text-2xl font-black text-white font-mono">¥5,000</span>
                   <span class="text-xs text-gray-400 ml-1">/ 台 (税込)</span>
                 </div>
               </div>
 
               <!-- アピールサウンドコンテスト -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
                 <div>
                   <span class="text-white font-bold text-sm sm:text-base block">アピールサウンドコンテスト</span>
                   <p class="text-gray-500 text-xs mt-0.5">詳細後日公開</p>
                 </div>
-                <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+                <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
                   <span class="text-xl sm:text-2xl font-black text-white font-mono">¥5,000</span>
                   <span class="text-xs text-gray-400 ml-1">/ 台 (税込)</span>
                 </div>
               </div>
 
               <!-- ミュージックSPL -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
                 <div>
                   <span class="text-white font-bold text-sm sm:text-base block">ミュージックSPL</span>
                   <p class="text-gray-400 text-xs mt-0.5">外向き・外向き閉め殺し・室内</p>
                 </div>
-                <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+                <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
                   <span class="text-xl sm:text-2xl font-black text-white font-mono">¥5,000</span>
                   <span class="text-xs text-gray-400 ml-1">/ 台 (税込)</span>
                 </div>
@@ -248,20 +268,23 @@
       </section>
 
       <!-- 3. メーカー・ショップ出展ブース -->
-      <section class="bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-7 shadow-xl">
-        <div class="flex items-center gap-2 mb-4 pb-2 border-b border-white/10">
-          <i class="fa-solid fa-store text-brand-red text-lg"></i>
+      <section class="glass-panel border border-white/10 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent"></div>
+        <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-white/10">
+          <div class="w-8 h-8 rounded-lg bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red">
+            <i class="fa-solid fa-store text-sm"></i>
+          </div>
           <h2 class="text-lg sm:text-xl font-bold text-white">メーカー・ショップ出展ブース</h2>
         </div>
 
         <div class="space-y-3">
           <!-- ブース出展 -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 p-4 rounded-xl bg-black/40 border border-white/5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 hover:border-white/20 transition">
             <div>
               <span class="text-white font-bold text-sm sm:text-base block">ブース出展</span>
               <p class="text-gray-400 text-xs mt-0.5">1小間（車両1台展示可・テント設営スペース付）</p>
             </div>
-            <div class="text-left sm:text-right shrink-0 mt-2 sm:mt-0">
+            <div class="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
               <span class="text-xl sm:text-2xl font-black text-white font-mono">¥10,000</span>
               <span class="text-xs text-gray-400 ml-1">(税込)</span>
             </div>
@@ -270,15 +293,15 @@
       </section>
 
       <!-- 注意事項 -->
-      <div class="bg-black/40 border border-white/10 rounded-2xl p-4 sm:p-6 space-y-3">
-        <div class="text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+      <div class="glass-panel border border-white/15 rounded-3xl p-5 sm:p-7 space-y-3.5 shadow-xl">
+        <div class="text-white font-bold text-xs sm:text-sm flex items-center gap-2">
           <i class="fa-solid fa-triangle-exclamation text-brand-red"></i>
           <span>注意事項</span>
         </div>
 
         <!-- 強調ボックス：富士スピードウェイ入場料 -->
-        <div class="bg-brand-red/15 border border-brand-red/60 rounded-xl p-3.5 sm:p-4 flex items-center gap-3 shadow-[0_0_20px_rgba(255,20,56,0.18)]">
-          <span class="bg-brand-red text-white text-[10px] sm:text-xs font-black px-2 py-0.5 rounded shrink-0 tracking-wider">重要</span>
+        <div class="bg-brand-red/15 border border-brand-red/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 shadow-[0_0_25px_rgba(255,20,56,0.2)]">
+          <span class="bg-brand-red text-white text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-md shrink-0 tracking-wider">重要</span>
           <p class="text-white font-black text-xs sm:text-base leading-snug">
             ※ 富士スピードウェイの入場料が<span class="text-brand-red underline decoration-brand-red/70 underline-offset-4">別途発生致します</span>。
           </p>
@@ -298,9 +321,9 @@
           href="https://line.me/R/ti/p/@783ksfzr" 
           target="_blank" 
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-[#06C755] hover:bg-[#05b34c] text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-[#06C755]/20 transition"
+          class="inline-flex items-center gap-2.5 bg-[#06C755] hover:bg-[#05b34c] text-white px-7 py-4 rounded-2xl font-bold text-sm shadow-xl shadow-[#06C755]/25 transition transform hover:-translate-y-0.5 border border-white/20"
         >
-          <i class="fa-brands fa-line text-lg"></i>
+          <i class="fa-brands fa-line text-xl"></i>
           <span>公式LINEでお問い合わせ</span>
         </a>
       </div>
@@ -309,7 +332,7 @@
   </main>
 
   <!-- フッター -->
-  <footer class="border-t border-white/10 bg-black/90 py-6 sm:py-8 px-4 text-center text-xs text-gray-500">
+  <footer class="border-t border-white/10 bg-black/95 py-7 sm:py-8 px-4 text-center text-xs text-gray-500">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
       <div class="flex items-center gap-2">
         <img 

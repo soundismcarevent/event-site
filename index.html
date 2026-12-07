@@ -6,7 +6,7 @@
   <title>SOUND-ISM 2027 | サウンドイズム @ 富士スピードウェイ ジムカーナコース</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;500;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,9 +17,9 @@
             brand: {
               red: '#ff1438',
               crimson: '#99001b',
-              dark: '#08080a',
-              card: '#121216',
-              border: '#2a2a35'
+              dark: '#050507',
+              card: '#0e0e13',
+              border: '#24242f'
             }
           },
           fontFamily: {
@@ -45,7 +45,7 @@
 
   <style>
     body {
-      background-color: #08080a;
+      background-color: #050507;
       color: #f3f4f6;
       font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
@@ -63,19 +63,19 @@
 
     @keyframes logoEntry {
       0% {
-        transform: scale(0.85);
+        transform: scale(0.88);
         opacity: 0;
-        filter: blur(8px);
+        filter: blur(10px);
       }
       50% {
         transform: scale(1.02);
         opacity: 1;
-        filter: blur(0) drop-shadow(0 0 35px rgba(255, 20, 56, 0.8));
+        filter: blur(0) drop-shadow(0 0 40px rgba(255, 20, 56, 0.85));
       }
       100% {
         transform: scale(1);
         opacity: 1;
-        filter: blur(0) drop-shadow(0 0 20px rgba(255, 20, 56, 0.4));
+        filter: blur(0) drop-shadow(0 0 22px rgba(255, 20, 56, 0.45));
       }
     }
 
@@ -83,10 +83,21 @@
       animation: logoEntry 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .halftone-bg {
-      background-image: radial-gradient(rgba(255, 20, 56, 0.15) 1.5px, transparent 1.5px), radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+    /* モダンなサイバーグリッド＆ドット背景 */
+    .cyber-bg {
+      background-color: #050507;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 20, 56, 0.14) 0%, transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* ガラス質感パネル */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(20, 20, 27, 0.88) 0%, rgba(10, 10, 14, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .noise-overlay {
@@ -96,7 +107,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 99;
-      opacity: 0.035;
+      opacity: 0.03;
       background: repeating-radial-gradient(#fff 0 0.0001%, #000 0 0.0002%);
       background-size: 200px 200px;
     }
@@ -115,14 +126,14 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="halftone-bg relative min-h-screen selection:bg-brand-red selection:text-white">
+<body class="cyber-bg relative min-h-screen selection:bg-brand-red selection:text-white">
 
   <!-- オープニング スプラッシュスクリーン -->
-  <div id="opening-splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#060608] px-4 overflow-hidden">
-    <div class="absolute w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-brand-red/25 blur-[120px] rounded-full pointer-events-none"></div>
+  <div id="opening-splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#040406] px-4 overflow-hidden">
+    <div class="absolute w-[300px] sm:w-[540px] h-[300px] sm:h-[540px] bg-brand-red/25 blur-[130px] rounded-full pointer-events-none"></div>
 
     <div class="opening-logo-anim relative w-full max-w-lg flex flex-col items-center">
-      <div class="relative w-full rounded-2xl p-2 bg-gradient-to-b from-white/10 to-transparent border border-white/15 backdrop-blur-md shadow-[0_0_50px_rgba(255,20,56,0.3)]">
+      <div class="relative w-full rounded-2xl p-2.5 bg-gradient-to-b from-white/15 via-white/5 to-transparent border border-white/20 backdrop-blur-xl shadow-[0_0_60px_rgba(255,20,56,0.35)]">
         <img 
           src="images/hero-logo.PNG" 
           alt="SOUND-ISM 2027" 
@@ -132,11 +143,11 @@
       </div>
 
       <div class="mt-5 flex items-center justify-center gap-3">
-        <div class="h-0.5 w-8 bg-gradient-to-r from-transparent to-brand-red"></div>
-        <span class="font-tourney text-3xl sm:text-5xl font-black italic tracking-widest text-white drop-shadow-[0_0_15px_#ff1438]">
+        <div class="h-0.5 w-10 bg-gradient-to-r from-transparent to-brand-red"></div>
+        <span class="font-tourney text-3xl sm:text-5xl font-black italic tracking-widest text-white drop-shadow-[0_0_18px_#ff1438]">
           2027
         </span>
-        <div class="h-0.5 w-8 bg-gradient-to-l from-transparent to-brand-red"></div>
+        <div class="h-0.5 w-10 bg-gradient-to-l from-transparent to-brand-red"></div>
       </div>
       <div class="text-[10px] sm:text-xs font-mono font-bold tracking-[0.3em] text-brand-red uppercase mt-2">
         FUJI SPEEDWAY GYMKHANA COURSE
@@ -147,48 +158,60 @@
   <div class="noise-overlay"></div>
 
   <!-- ナビゲーションバー -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/90 border-b border-white/10 px-3 sm:px-8 py-2.5 flex items-center justify-between">
+  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-[#050507]/85 border-b border-white/10 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
     <div class="flex items-center space-x-2 shrink-0">
-      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group">
+      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2.5 group">
         <img 
           src="images/logo.png" 
           alt="SOUND-ISM" 
-          class="h-6 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
+          class="h-6 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           onerror="this.onerror=null; this.src='images/logo.PNG'; this.onerror=function(){this.src='images/logo.jpg'; this.onerror=function(){this.src='images/logo.JPG'; this.onerror=function(){this.src='images/IMG_0394.jpg';}};};"
         />
-        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_10px_rgba(255,20,56,0.5)]">
+        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_12px_rgba(255,20,56,0.6)]">
           2027
         </span>
       </a>
     </div>
     
-    <nav class="flex items-center space-x-3 sm:space-x-5 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
-      <a href="index.html" class="text-brand-red hover:text-white transition whitespace-nowrap">TOP</a>
-      <a href="news.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">NEWS</a>
-      <a href="price.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">PRICE</a>
-      <a href="entry.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">ENTRY</a>
-      <a href="schedule.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">SCHEDULE</a>
+    <nav class="flex items-center space-x-3.5 sm:space-x-6 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
+      <a href="index.html" class="relative py-1 text-brand-red transition whitespace-nowrap">
+        TOP
+        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-brand-red rounded-full shadow-[0_0_8px_#ff1438]"></span>
+      </a>
+      <a href="news.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">NEWS</a>
+      <a href="price.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">PRICE</a>
+      <a href="entry.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">ENTRY</a>
+      <a href="schedule.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">SCHEDULE</a>
     </nav>
   </header>
 
   <!-- ヒーローセクション -->
-  <section class="relative pt-28 pb-16 sm:pt-40 sm:pb-28 overflow-hidden flex flex-col items-center justify-center text-center px-4">
+  <section class="relative pt-24 pb-16 sm:pt-36 sm:pb-24 overflow-hidden flex flex-col items-center justify-center text-center px-4">
     
+    <!-- 背景画像＋シネマティックグラデーション -->
     <div class="absolute inset-0 -z-20 overflow-hidden">
-      <img src="images/S__27754595_0.jpg" alt="" class="w-full h-full object-cover object-center opacity-65 scale-100">
-      <div class="absolute inset-0 bg-gradient-to-b from-[#08080a]/85 via-[#08080a]/55 to-[#08080a]"></div>
+      <img src="images/S__27754595_0.jpg" alt="" class="w-full h-full object-cover object-center opacity-55 scale-105">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#050507]/90 via-[#050507]/60 to-[#050507]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#050507_95%)]"></div>
     </div>
 
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[650px] h-[300px] sm:h-[650px] bg-brand-red/20 blur-[130px] rounded-full -z-10 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[320px] sm:h-[700px] bg-brand-red/20 blur-[140px] rounded-full -z-10 pointer-events-none"></div>
 
-    <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-black/75 border border-brand-red/50 text-brand-red text-[11px] sm:text-sm font-bold tracking-wider sm:tracking-widest uppercase mb-6 backdrop-blur-md animate-pulse-fast leading-snug">
-      <span class="w-2 h-2 rounded-full bg-brand-red shrink-0"></span>
+    <!-- トップバッジ -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-5 sm:py-1.5 rounded-full bg-white/[0.06] border border-brand-red/50 text-brand-red text-[10px] sm:text-xs font-bold tracking-[0.18em] sm:tracking-[0.25em] uppercase mb-6 backdrop-blur-xl shadow-[0_0_25px_rgba(255,20,56,0.2)]">
+      <span class="w-2 h-2 rounded-full bg-brand-red animate-ping shrink-0"></span>
       <span class="whitespace-nowrap sm:whitespace-normal">THE NEXT-LEVEL CAR SOUND & BASS FEST</span>
     </div>
 
-    <!-- メインロゴ動画領域 -->
-    <div class="relative w-full max-w-3xl mx-auto px-1 sm:px-2 mb-4 group flex flex-col items-center">
-      <div class="relative w-full rounded-2xl p-2 bg-gradient-to-b from-black/85 to-black/50 border border-white/20 backdrop-blur-md shadow-2xl overflow-hidden flex justify-center items-center">
+    <!-- メインロゴ動画領域（コーナーブラケット装飾付きプレミアムフレーム） -->
+    <div class="relative w-full max-w-3xl mx-auto px-1 sm:px-2 mb-5 group flex flex-col items-center">
+      <div class="relative w-full rounded-3xl p-2 sm:p-3 bg-gradient-to-b from-white/15 via-white/[0.04] to-transparent border border-white/20 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(255,20,56,0.18)] overflow-hidden flex justify-center items-center">
+        <!-- 四隅のシャープなコーナー装飾 -->
+        <span class="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-brand-red rounded-tl-md pointer-events-none z-10"></span>
+        <span class="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-brand-red rounded-tr-md pointer-events-none z-10"></span>
+        <span class="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-brand-red rounded-bl-md pointer-events-none z-10"></span>
+        <span class="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-brand-red rounded-br-md pointer-events-none z-10"></span>
+
         <video
           id="hero-logo-video"
           src="images/hero-logo.mp4"
@@ -198,175 +221,187 @@
           muted
           playsinline
           preload="auto"
-          class="w-full max-w-2xl h-auto block rounded-xl object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]"
+          class="w-full max-w-2xl h-auto block rounded-2xl object-contain drop-shadow-[0_12px_30px_rgba(0,0,0,0.95)]"
         ></video>
       </div>
 
-      <div class="mt-4 flex items-center justify-center gap-3">
-        <div class="h-0.5 w-8 sm:w-12 bg-gradient-to-r from-transparent to-brand-red"></div>
-        <span class="font-tourney text-4xl sm:text-6xl md:text-7xl font-black italic tracking-widest text-white drop-shadow-[0_0_15px_#ff1438]">
+      <!-- 2027 ナンバリング演出 -->
+      <div class="mt-5 flex items-center justify-center gap-4">
+        <div class="h-[2px] w-10 sm:w-16 bg-gradient-to-r from-transparent via-brand-red to-brand-red"></div>
+        <span class="font-tourney text-4xl sm:text-6xl md:text-7xl font-black italic tracking-widest text-white drop-shadow-[0_0_20px_rgba(255,20,56,0.85)]">
           2027
         </span>
-        <div class="h-0.5 w-8 sm:w-12 bg-gradient-to-l from-transparent to-brand-red"></div>
+        <div class="h-[2px] w-10 sm:w-16 bg-gradient-to-l from-transparent via-brand-red to-brand-red"></div>
       </div>
     </div>
 
     <!-- 日程＆ロケーション メイン表示 -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 mt-3 sm:mt-4 text-xs sm:text-base md:text-lg font-bold tracking-wide w-full max-w-2xl">
-      <div class="w-full sm:w-auto flex items-center justify-center gap-2 bg-black/85 px-4 sm:px-5 py-2.5 rounded-xl border border-white/15 backdrop-blur-md whitespace-nowrap">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 mt-2 sm:mt-4 text-xs sm:text-base md:text-lg font-bold tracking-wide w-full max-w-2xl">
+      <div class="w-full sm:w-auto flex items-center justify-center gap-2.5 glass-panel px-5 py-3 rounded-2xl border border-white/15 shadow-lg whitespace-nowrap">
         <i class="fa-regular fa-calendar-days text-brand-red text-base sm:text-xl"></i>
-        <span class="text-white font-montserrat">2027.02.14 <span class="text-brand-red">SUN</span></span>
+        <span class="text-white font-montserrat tracking-wider">2027.02.14 <span class="text-brand-red font-black">SUN</span></span>
       </div>
-      <div class="w-full sm:w-auto flex items-center justify-center gap-2 bg-black/85 px-4 sm:px-5 py-2.5 rounded-xl border border-white/15 backdrop-blur-md">
+      <div class="w-full sm:w-auto flex items-center justify-center gap-2.5 glass-panel px-5 py-3 rounded-2xl border border-white/15 shadow-lg">
         <i class="fa-solid fa-flag-checkered text-brand-red text-base sm:text-xl shrink-0"></i>
-        <span class="text-gray-200">静岡県 富士スピードウェイ ジムカーナコース</span>
+        <span class="text-gray-100">静岡県 富士スピードウェイ ジムカーナコース</span>
       </div>
     </div>
 
     <!-- カウントダウンタイマー -->
-    <div class="w-full max-w-xl mt-8 sm:mt-10 p-4 sm:p-5 rounded-2xl bg-black/85 border border-brand-red/40 backdrop-blur-md shadow-[0_0_30px_rgba(255,20,56,0.2)]">
-      <div class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-gray-400 font-bold mb-2.5 flex items-center justify-center gap-2 whitespace-nowrap">
-        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+    <div class="w-full max-w-xl mt-8 sm:mt-10 p-4 sm:p-6 rounded-3xl glass-panel border border-brand-red/40 shadow-[0_15px_40px_rgba(0,0,0,0.7),0_0_35px_rgba(255,20,56,0.18)] relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-red to-transparent"></div>
+      <div class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gray-300 font-bold mb-3 flex items-center justify-center gap-2 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
         Count Down to 2027.02.14
       </div>
-      <div class="grid grid-cols-4 gap-2 sm:gap-4 font-headline text-center">
-        <div class="bg-white/5 p-2 sm:p-3 rounded-lg border border-white/5">
-          <span id="cd-days" class="text-2xl sm:text-5xl font-black text-white block">---</span>
-          <span class="text-[9px] sm:text-xs text-gray-400 tracking-wider">DAYS</span>
+      <div class="grid grid-cols-4 gap-2 sm:gap-3.5 font-headline text-center">
+        <div class="bg-black/60 p-2.5 sm:p-3.5 rounded-2xl border border-white/10 shadow-inner">
+          <span id="cd-days" class="text-2xl sm:text-5xl font-black text-white block leading-none">---</span>
+          <span class="text-[9px] sm:text-xs text-gray-400 tracking-widest mt-1.5 block">DAYS</span>
         </div>
-        <div class="bg-white/5 p-2 sm:p-3 rounded-lg border border-white/5">
-          <span id="cd-hours" class="text-2xl sm:text-5xl font-black text-brand-red block">--</span>
-          <span class="text-[9px] sm:text-xs text-gray-400 tracking-wider">HOURS</span>
+        <div class="bg-black/60 p-2.5 sm:p-3.5 rounded-2xl border border-brand-red/25 shadow-inner">
+          <span id="cd-hours" class="text-2xl sm:text-5xl font-black text-brand-red block leading-none">--</span>
+          <span class="text-[9px] sm:text-xs text-gray-400 tracking-widest mt-1.5 block">HOURS</span>
         </div>
-        <div class="bg-white/5 p-2 sm:p-3 rounded-lg border border-white/5">
-          <span id="cd-minutes" class="text-2xl sm:text-5xl font-black text-white block">--</span>
-          <span class="text-[9px] sm:text-xs text-gray-400 tracking-wider">MINUTES</span>
+        <div class="bg-black/60 p-2.5 sm:p-3.5 rounded-2xl border border-white/10 shadow-inner">
+          <span id="cd-minutes" class="text-2xl sm:text-5xl font-black text-white block leading-none">--</span>
+          <span class="text-[9px] sm:text-xs text-gray-400 tracking-widest mt-1.5 block">MINUTES</span>
         </div>
-        <div class="bg-white/5 p-2 sm:p-3 rounded-lg border border-white/5">
-          <span id="cd-seconds" class="text-2xl sm:text-5xl font-black text-brand-red block">--</span>
-          <span class="text-[9px] sm:text-xs text-gray-400 tracking-wider">SECONDS</span>
+        <div class="bg-black/60 p-2.5 sm:p-3.5 rounded-2xl border border-brand-red/25 shadow-inner">
+          <span id="cd-seconds" class="text-2xl sm:text-5xl font-black text-brand-red block leading-none">--</span>
+          <span class="text-[9px] sm:text-xs text-gray-400 tracking-widest mt-1.5 block">SECONDS</span>
         </div>
       </div>
     </div>
 
     <!-- アクションボタン群 -->
-    <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-sm sm:max-w-none">
-      <a href="news.html" class="w-full sm:w-auto bg-black/75 hover:bg-black/90 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center justify-center gap-2 tracking-wider text-sm sm:text-base backdrop-blur-md">
+    <div class="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full max-w-sm sm:max-w-none">
+      <a href="news.html" class="w-full sm:w-auto glass-panel hover:bg-white/10 border border-white/25 text-white font-bold px-7 py-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 tracking-wider text-sm sm:text-base shadow-lg hover:-translate-y-0.5">
         <i class="fa-solid fa-bullhorn text-brand-red"></i>
         <span>最新のお知らせ</span>
       </a>
-      <a href="price.html" class="w-full sm:w-auto bg-brand-red hover:bg-red-600 text-white font-bold px-8 py-3.5 rounded-xl transition shadow-lg shadow-brand-red/40 flex items-center justify-center gap-2 tracking-wider text-sm sm:text-base group">
+      <a href="price.html" class="w-full sm:w-auto bg-gradient-to-r from-brand-red to-[#e00b2d] hover:from-[#ff294b] hover:to-brand-red text-white font-black px-9 py-4 rounded-2xl transition-all duration-300 shadow-[0_10px_30px_rgba(255,20,56,0.45)] flex items-center justify-center gap-2.5 tracking-wider text-sm sm:text-base group hover:-translate-y-0.5 border border-white/20">
         <span>料金・エントリー情報</span>
         <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
       </a>
     </div>
 
     <!-- 擬似イコライザー装飾 -->
-    <div class="flex items-end justify-center gap-1.5 h-8 sm:h-10 mt-8 sm:mt-12 opacity-85">
-      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-t" style="animation-delay: 0.1s;"></span>
-      <span class="eq-bar w-1 sm:w-1.5 bg-white rounded-t" style="animation-delay: 0.4s;"></span>
-      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-t" style="animation-delay: 0.2s;"></span>
-      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-t" style="animation-delay: 0.6s;"></span>
-      <span class="eq-bar w-1 sm:w-1.5 bg-white rounded-t" style="animation-delay: 0.3s;"></span>
-      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-t" style="animation-delay: 0.5s;"></span>
-      <span class="eq-bar w-1 sm:w-1.5 bg-white rounded-t" style="animation-delay: 0.15s;"></span>
+    <div class="flex items-end justify-center gap-1.5 h-8 sm:h-10 mt-9 sm:mt-12 opacity-85">
+      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-full" style="animation-delay: 0.1s;"></span>
+      <span class="eq-bar w-1 sm:w-1.5 bg-white rounded-full" style="animation-delay: 0.4s;"></span>
+      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-full" style="animation-delay: 0.2s;"></span>
+      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-full" style="animation-delay: 0.6s;"></span>
+      <span class="eq-bar w-1 sm:w-1.5 bg-white rounded-full" style="animation-delay: 0.3s;"></span>
+      <span class="eq-bar w-1 sm:w-1.5 bg-brand-red rounded-full" style="animation-delay: 0.5s;"></span>
+      <span class="eq-bar w-1 sm:w-1.5 bg-white rounded-full" style="animation-delay: 0.15s;"></span>
     </div>
   </section>
 
   <!-- 開催時間・搬入スケジュール（EVENT TIMELINE）セクション -->
-  <section id="hours" class="max-w-5xl mx-auto px-4 pt-4 pb-6">
-    <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <h2 class="font-headline text-2xl md:text-3xl tracking-wider text-white">
-          EVENT <span class="text-brand-red">HOURS</span>
-        </h2>
-        <span class="text-[11px] sm:text-xs font-bold text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded tracking-widest uppercase">
-          開催・搬入時間
-        </span>
+  <section id="hours" class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+    <div class="flex items-end justify-between mb-6 sm:mb-8 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 sm:h-8 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h2 class="font-headline text-2xl sm:text-3xl md:text-4xl tracking-wider text-white leading-none">
+            EVENT <span class="text-brand-red">HOURS</span>
+          </h2>
+          <span class="text-[11px] sm:text-xs font-bold text-gray-300 bg-white/[0.06] border border-white/10 px-2.5 py-1 rounded-md tracking-widest uppercase">
+            開催・搬入時間
+          </span>
+        </div>
       </div>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">2027.02.14 TIMELINE</span>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">2027.02.14 TIMELINE</span>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
       <!-- 1. 搬入 -->
-      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-        <div class="flex items-center justify-between mb-2">
+      <div class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent opacity-60 group-hover:opacity-100 transition"></div>
+        <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
             <i class="fa-solid fa-truck-ramp-box"></i>
             <span>搬入時間</span>
           </span>
-          <span class="text-[10px] font-mono text-gray-500">LOAD IN</span>
+          <span class="text-[10px] font-mono text-gray-500 tracking-wider">LOAD IN</span>
         </div>
         <div>
           <div class="text-xl sm:text-2xl font-black text-white font-mono tracking-tight">7:00 ～ 8:30</div>
-          <p class="text-[11px] sm:text-xs text-brand-red font-bold mt-1">※極力 8:00 までの搬入にご協力ください</p>
+          <p class="text-[11px] sm:text-xs text-brand-red font-bold mt-1.5 leading-snug">※極力 8:00 までの搬入にご協力ください</p>
         </div>
       </div>
 
       <!-- 2. 開始時間 -->
-      <div class="bg-brand-card border border-brand-red/50 hover:border-brand-red transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-        <div class="flex items-center justify-between mb-2">
+      <div class="glass-panel border border-brand-red/50 hover:border-brand-red transition-all duration-300 rounded-2xl p-5 shadow-[0_0_25px_rgba(255,20,56,0.12)] flex flex-col justify-between relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red via-brand-red to-transparent"></div>
+        <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
             <i class="fa-solid fa-play"></i>
             <span>開始時間</span>
           </span>
-          <span class="text-[10px] font-mono text-gray-500">START</span>
+          <span class="text-[10px] font-mono text-gray-400 tracking-wider">START</span>
         </div>
         <div>
           <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-wide">9:00</div>
-          <p class="text-[11px] sm:text-xs text-gray-400 mt-1">イベント本編スタート</p>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-1.5">イベント本編スタート</p>
         </div>
       </div>
 
       <!-- 3. 終了時間 -->
-      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-        <div class="flex items-center justify-between mb-2">
+      <div class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent opacity-60 group-hover:opacity-100 transition"></div>
+        <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
             <i class="fa-solid fa-flag-checkered"></i>
             <span>終了時間</span>
           </span>
-          <span class="text-[10px] font-mono text-gray-500">CLOSE</span>
+          <span class="text-[10px] font-mono text-gray-500 tracking-wider">CLOSE</span>
         </div>
         <div>
           <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-wide">16:30</div>
-          <p class="text-[11px] sm:text-xs text-gray-400 mt-1">全プログラム終了予定</p>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-1.5">全プログラム終了予定</p>
         </div>
       </div>
 
       <!-- 4. 完全撤収 -->
-      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-        <div class="flex items-center justify-between mb-2">
+      <div class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent opacity-60 group-hover:opacity-100 transition"></div>
+        <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold text-brand-red flex items-center gap-1.5">
             <i class="fa-solid fa-door-open"></i>
             <span>完全撤収</span>
           </span>
-          <span class="text-[10px] font-mono text-gray-500">LOAD OUT</span>
+          <span class="text-[10px] font-mono text-gray-500 tracking-wider">LOAD OUT</span>
         </div>
         <div>
           <div class="text-2xl sm:text-3xl font-black text-white font-mono tracking-wide">18:00</div>
-          <p class="text-[11px] sm:text-xs text-gray-400 mt-1">会場エリア完全退場</p>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-1.5">会場エリア完全退場</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 主催（ORGANIZER）セクション -->
-  <section class="max-w-5xl mx-auto px-4 pt-6 pb-4">
-    <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <h2 class="font-headline text-2xl md:text-3xl tracking-wider text-white">
-          <span class="text-brand-red">ORGANIZER</span>
-        </h2>
-        <span class="text-[11px] sm:text-xs font-bold text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded tracking-widest uppercase">
-          主催
-        </span>
+  <section class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+    <div class="flex items-end justify-between mb-6 sm:mb-8 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 sm:h-8 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+        <div class="flex items-center gap-2.5">
+          <h2 class="font-headline text-2xl sm:text-3xl md:text-4xl tracking-wider text-white leading-none">
+            <span class="text-brand-red">ORGANIZER</span>
+          </h2>
+          <span class="text-[11px] sm:text-xs font-bold text-gray-300 bg-white/[0.06] border border-white/10 px-2.5 py-1 rounded-md tracking-widest uppercase">
+            主催
+          </span>
+        </div>
       </div>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">OFFICIAL EVENT HOSTS</span>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">OFFICIAL EVENT HOSTS</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
       <!-- 1. East Blast（PC左・スマホ上） -->
-      <div class="bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
+      <div class="bg-gradient-to-b from-white to-gray-100 border border-white/90 hover:border-brand-red transition-all duration-300 rounded-2xl p-6 flex items-center justify-center min-h-[124px] sm:min-h-[144px] shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,20,56,0.35)] hover:-translate-y-0.5 group">
         <img 
           src="images/organizer-eastblast.png" 
           alt="East Blast" 
@@ -376,7 +411,7 @@
       </div>
 
       <!-- 2. QUAD CONTROL（PC中央・スマホ中） -->
-      <div class="bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
+      <div class="bg-gradient-to-b from-white to-gray-100 border border-white/90 hover:border-brand-red transition-all duration-300 rounded-2xl p-6 flex items-center justify-center min-h-[124px] sm:min-h-[144px] shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,20,56,0.35)] hover:-translate-y-0.5 group">
         <img 
           src="images/organizer-quadcontrol.png" 
           alt="QUAD CONTROL" 
@@ -386,7 +421,7 @@
       </div>
 
       <!-- 3. TOP STAGE（PC右・スマホ下） -->
-      <div class="bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
+      <div class="bg-gradient-to-b from-white to-gray-100 border border-white/90 hover:border-brand-red transition-all duration-300 rounded-2xl p-6 flex items-center justify-center min-h-[124px] sm:min-h-[144px] shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,20,56,0.35)] hover:-translate-y-0.5 group">
         <img 
           src="images/organizer-topstage.png" 
           alt="TOP STAGE" 
@@ -397,21 +432,24 @@
     </div>
 
     <!-- 事務局セクション -->
-    <div class="mt-8 sm:mt-10">
-      <div class="border-t border-b border-white/10 py-3 mb-5 sm:mb-6 flex items-center justify-between">
-        <div class="flex items-center gap-2.5 sm:gap-3">
-          <h3 class="font-headline text-xl md:text-2xl tracking-wider text-white">
-            <span class="text-brand-red">SECRETARIAT</span>
-          </h3>
-          <span class="text-[11px] sm:text-xs font-bold text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded tracking-widest uppercase">
-            事務局
-          </span>
+    <div class="mt-9 sm:mt-11">
+      <div class="flex items-end justify-between mb-5 sm:mb-6 pb-3 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <span class="w-1.5 h-6 sm:h-7 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+          <div class="flex items-center gap-2.5">
+            <h3 class="font-headline text-xl sm:text-2xl md:text-3xl tracking-wider text-white leading-none">
+              <span class="text-brand-red">SECRETARIAT</span>
+            </h3>
+            <span class="text-[11px] sm:text-xs font-bold text-gray-300 bg-white/[0.06] border border-white/10 px-2.5 py-1 rounded-md tracking-widest uppercase">
+              事務局
+            </span>
+          </div>
         </div>
-        <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">EVENT OFFICE</span>
+        <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">EVENT OFFICE</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="md:col-start-2 bg-white border border-white/80 hover:border-brand-red transition duration-300 rounded-2xl p-5 sm:p-6 flex items-center justify-center min-h-[120px] sm:min-h-[140px] shadow-lg hover:shadow-[0_0_20px_rgba(255,20,56,0.3)] group">
+        <div class="md:col-start-2 bg-gradient-to-b from-white to-gray-100 border border-white/90 hover:border-brand-red transition-all duration-300 rounded-2xl p-6 flex items-center justify-center min-h-[124px] sm:min-h-[144px] shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,20,56,0.35)] hover:-translate-y-0.5 group">
           <img 
             src="images/organizer-dept.png" 
             alt="DEPT." 
@@ -424,21 +462,24 @@
   </section>
 
   <!-- イベントスペック・概要 -->
-  <section class="max-w-5xl mx-auto px-4 py-8">
-    <div class="border-t border-b border-white/10 py-3 sm:py-4 mb-8 sm:mb-10 flex items-center justify-between">
-      <h2 class="font-headline text-2xl sm:text-3xl md:text-4xl tracking-wider text-white">
-        EVENT <span class="text-brand-red">OVERVIEW</span>
-      </h2>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">OFFICIAL SPEC // 2027</span>
+  <section class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+    <div class="flex items-end justify-between mb-6 sm:mb-8 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 sm:h-8 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+        <h2 class="font-headline text-2xl sm:text-3xl md:text-4xl tracking-wider text-white leading-none">
+          EVENT <span class="text-brand-red">OVERVIEW</span>
+        </h2>
+      </div>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">OFFICIAL SPEC // 2027</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
       <!-- CARD 1 -->
-      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+      <div class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl overflow-hidden shadow-2xl flex flex-col group hover:-translate-y-1">
         <div class="h-44 sm:h-48 w-full overflow-hidden relative">
-          <img src="images/S__27754601_0.jpg" alt="Schedule" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-          <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
-          <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase font-headline">01 // DATE</span>
+          <img src="images/S__27754601_0.jpg" alt="Schedule" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-[#0e0e13]/20 to-transparent"></div>
+          <span class="absolute top-3.5 left-3.5 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md tracking-widest uppercase font-headline shadow-lg">01 // DATE</span>
         </div>
         <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
@@ -452,11 +493,11 @@
       </div>
 
       <!-- CARD 2 -->
-      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+      <div class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl overflow-hidden shadow-2xl flex flex-col group hover:-translate-y-1">
         <div class="h-44 sm:h-48 w-full overflow-hidden relative">
-          <img src="images/S__27754600_0.jpg" alt="Venue" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-          <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
-          <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase font-headline">02 // CIRCUIT</span>
+          <img src="images/S__27754600_0.jpg" alt="Venue" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-[#0e0e13]/20 to-transparent"></div>
+          <span class="absolute top-3.5 left-3.5 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md tracking-widest uppercase font-headline shadow-lg">02 // CIRCUIT</span>
         </div>
         <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
@@ -470,11 +511,11 @@
       </div>
 
       <!-- CARD 3 -->
-      <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+      <div class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl overflow-hidden shadow-2xl flex flex-col group hover:-translate-y-1">
         <div class="h-44 sm:h-48 w-full overflow-hidden relative">
-          <img src="images/S__27754599_0.jpg" alt="Culture" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-          <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
-          <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase font-headline">03 // BASS VIBES</span>
+          <img src="images/S__27754599_0.jpg" alt="Culture" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-[#0e0e13]/20 to-transparent"></div>
+          <span class="absolute top-3.5 left-3.5 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md tracking-widest uppercase font-headline shadow-lg">03 // BASS VIBES</span>
         </div>
         <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
@@ -490,26 +531,30 @@
   </section>
 
   <!-- 出店情報（FOOD & BOOTH）セクション -->
-  <section id="booth" class="max-w-5xl mx-auto px-4 py-8">
-    <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <h2 class="font-headline text-2xl md:text-3xl tracking-wider text-white">
-          FOOD & <span class="text-brand-red">BOOTH</span>
-        </h2>
-        <span class="text-[11px] sm:text-xs font-bold text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded tracking-widest uppercase">
-          出店情報
-        </span>
+  <section id="booth" class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+    <div class="flex items-end justify-between mb-6 sm:mb-8 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 sm:h-8 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+        <div class="flex items-center gap-2.5">
+          <h2 class="font-headline text-2xl sm:text-3xl md:text-4xl tracking-wider text-white leading-none">
+            FOOD & <span class="text-brand-red">BOOTH</span>
+          </h2>
+          <span class="text-[11px] sm:text-xs font-bold text-gray-300 bg-white/[0.06] border border-white/10 px-2.5 py-1 rounded-md tracking-widest uppercase">
+            出店情報
+          </span>
+        </div>
       </div>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">OFFICIAL PARTNER SHOPS</span>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">OFFICIAL PARTNER SHOPS</span>
     </div>
 
     <!-- 炭焼き酒場 雅（MIYAVI）出店紹介カード -->
-    <div class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden group">
-      <div class="absolute -right-20 -top-20 w-60 h-60 bg-brand-red/10 blur-[80px] rounded-full pointer-events-none"></div>
+    <div class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden group">
+      <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red via-brand-red/40 to-transparent"></div>
+      <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-red/10 blur-[90px] rounded-full pointer-events-none"></div>
 
-      <div class="flex flex-col md:flex-row items-center md:items-start gap-5 sm:gap-8 relative z-10">
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 relative z-10">
         <div class="shrink-0">
-          <div class="w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-white p-2 sm:p-2.5 shadow-xl flex items-center justify-center border-2 border-white/90 group-hover:scale-105 transition duration-300">
+          <div class="w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-white p-2 sm:p-2.5 shadow-[0_0_30px_rgba(255,20,56,0.25)] flex items-center justify-center border-2 border-brand-red/60 group-hover:scale-105 transition duration-300">
             <img 
               src="images/booth-miyavi.png" 
               alt="炭焼き酒場 雅（MIYAVI）" 
@@ -521,7 +566,7 @@
 
         <div class="flex-1 w-full text-left">
           <div class="flex items-center gap-2 mb-2">
-            <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase font-headline">FOOD BOOTH</span>
+            <span class="bg-brand-red text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md tracking-widest uppercase font-headline">FOOD BOOTH</span>
             <span class="text-xs text-gray-400 font-mono tracking-wider">炭火焼き鳥・酒場</span>
           </div>
 
@@ -536,7 +581,7 @@
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs sm:text-sm text-gray-300 mb-3.5">
-            <div class="flex items-start gap-2.5 bg-black/50 p-3 rounded-xl border border-white/5">
+            <div class="flex items-start gap-2.5 bg-black/50 p-3.5 rounded-2xl border border-white/10">
               <i class="fa-solid fa-location-dot text-brand-red mt-0.5 shrink-0"></i>
               <div>
                 <span class="text-gray-500 block text-[10px] font-bold uppercase tracking-wider">ADDRESS</span>
@@ -544,7 +589,7 @@
               </div>
             </div>
 
-            <div class="flex items-start gap-2.5 bg-black/50 p-3 rounded-xl border border-white/5">
+            <div class="flex items-start gap-2.5 bg-black/50 p-3.5 rounded-2xl border border-white/10">
               <i class="fa-solid fa-phone text-brand-red mt-0.5 shrink-0"></i>
               <div>
                 <span class="text-gray-500 block text-[10px] font-bold uppercase tracking-wider">TEL</span>
@@ -553,7 +598,7 @@
             </div>
           </div>
 
-          <div class="bg-black/50 p-3 sm:p-3.5 rounded-xl border border-white/5 mb-3 text-xs sm:text-sm">
+          <div class="bg-black/50 p-3.5 sm:p-4 rounded-2xl border border-white/10 mb-3 text-xs sm:text-sm">
             <div class="text-gray-400 font-bold mb-1.5 flex items-center gap-1.5">
               <i class="fa-regular fa-clock text-brand-red"></i>
               <span>営業時間</span>
@@ -579,75 +624,76 @@
   </section>
 
   <!-- MC紹介（EVENT MC）セクション -->
-  <section id="mc" class="max-w-5xl mx-auto px-4 py-8">
-    <div class="border-t border-b border-white/10 py-3 mb-6 sm:mb-8 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <h2 class="font-headline text-2xl md:text-3xl tracking-wider text-white">
-          EVENT <span class="text-brand-red">MC</span>
-        </h2>
-        <span class="text-[11px] sm:text-xs font-bold text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded tracking-widest uppercase">
-          MC紹介
-        </span>
+  <section id="mc" class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+    <div class="flex items-end justify-between mb-6 sm:mb-8 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 sm:h-8 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+        <div class="flex items-center gap-2.5">
+          <h2 class="font-headline text-2xl sm:text-3xl md:text-4xl tracking-wider text-white leading-none">
+            EVENT <span class="text-brand-red">MC</span>
+          </h2>
+          <span class="text-[11px] sm:text-xs font-bold text-gray-300 bg-white/[0.06] border border-white/10 px-2.5 py-1 rounded-md tracking-widest uppercase">
+            MC紹介
+          </span>
+        </div>
       </div>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">OFFICIAL NAVIGATOR</span>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">OFFICIAL NAVIGATOR</span>
     </div>
 
-    <div class="space-y-4 sm:space-y-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
       <!-- 1. MC kenji（毛ん痔） -->
-      <div class="relative bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-3xl p-5 sm:p-8 shadow-2xl flex flex-col sm:flex-row items-center gap-5 sm:gap-8 overflow-hidden">
-        <div class="absolute -right-16 -top-16 w-48 h-48 bg-brand-red/10 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="relative glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col items-center text-center overflow-hidden group hover:-translate-y-1">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-red to-transparent opacity-70 group-hover:opacity-100 transition"></div>
+        <div class="absolute -top-16 w-48 h-48 bg-brand-red/15 blur-3xl rounded-full pointer-events-none"></div>
         
         <!-- 切り抜き画像枠 -->
-        <div class="relative shrink-0 w-28 h-28 sm:w-36 sm:h-36 overflow-hidden bg-black/60 border border-white/15 rounded-full flex items-center justify-center p-1 shadow-[0_0_20px_rgba(255,20,56,0.2)]">
+        <div class="relative shrink-0 w-28 h-28 sm:w-32 sm:h-32 overflow-hidden bg-black/70 border-2 border-brand-red/50 rounded-full flex items-center justify-center p-1 shadow-[0_0_25px_rgba(255,20,56,0.28)] mb-4">
           <img 
             src="images/cutout-man.jpg" 
             alt="MC kenji（毛ん痔）" 
-            class="w-full h-full object-cover object-top rounded-full"
+            class="w-full h-full object-cover object-top rounded-full group-hover:scale-105 transition duration-500"
             onerror="this.onerror=null; this.src='images/cutout-man.JPG'; this.onerror=function(){this.src='images/S__27771043_0.jpg'; this.onerror=function(){this.src='images/S__27771043_0.JPG'; this.onerror=function(){this.src='images/cutout-man.png'; this.onerror=function(){this.src='images/cutout-man.PNG';}};};};"
           />
         </div>
 
-        <div class="flex-1 text-center sm:text-left">
-          <span class="inline-block bg-brand-red text-white text-[9px] font-bold px-2 py-0.5 rounded tracking-widest uppercase mb-1.5 font-montserrat">Let's Party!</span>
-          <h3 class="text-lg sm:text-2xl font-black text-white mb-2 tracking-wide">MC kenji（毛ん痔）</h3>
-          <p class="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-xl">
-            当日の一般入場・駐車のお支払いは現地にて現金でのお支払いとなりますのでお間違えなく！富士スピードウェイに直接お越しいただき、皆様で最高のサウンドを楽しもうぜ～！
-          </p>
-        </div>
+        <span class="inline-block bg-brand-red text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full tracking-widest uppercase mb-2 font-montserrat shadow-md">Let's Party!</span>
+        <h3 class="text-lg sm:text-2xl font-black text-white mb-2.5 tracking-wide">MC kenji（毛ん痔）</h3>
+        <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
+          当日の一般入場・駐車のお支払いは現地にて現金でのお支払いとなりますのでお間違えなく！富士スピードウェイに直接お越しいただき、皆様で最高のサウンドを楽しもうぜ～！
+        </p>
       </div>
 
       <!-- 2. MC 小松 -->
-      <div class="relative bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-3xl p-5 sm:p-8 shadow-2xl flex flex-col sm:flex-row items-center gap-5 sm:gap-8 overflow-hidden">
-        <div class="absolute -right-16 -top-16 w-48 h-48 bg-brand-red/10 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="relative glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col items-center text-center overflow-hidden group hover:-translate-y-1">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-red to-transparent opacity-70 group-hover:opacity-100 transition"></div>
+        <div class="absolute -top-16 w-48 h-48 bg-brand-red/15 blur-3xl rounded-full pointer-events-none"></div>
         
         <!-- 切り抜き画像枠 -->
-        <div class="relative shrink-0 w-28 h-28 sm:w-36 sm:h-36 overflow-hidden bg-black/60 border border-white/15 rounded-full flex items-center justify-center p-1 shadow-[0_0_20px_rgba(255,20,56,0.2)]">
+        <div class="relative shrink-0 w-28 h-28 sm:w-32 sm:h-32 overflow-hidden bg-black/70 border-2 border-brand-red/50 rounded-full flex items-center justify-center p-1 shadow-[0_0_25px_rgba(255,20,56,0.28)] mb-4">
           <img 
             src="images/mc-komatsu.jpg" 
             alt="MC 小松" 
-            class="w-full h-full object-cover object-top rounded-full"
+            class="w-full h-full object-cover object-top rounded-full group-hover:scale-105 transition duration-500"
             onerror="this.onerror=null; this.src='images/mc-komatsu.JPG'; this.onerror=function(){this.src='images/S__91717641.jpg'; this.onerror=function(){this.src='images/S__91717641.JPG'; this.onerror=function(){this.src='images/mc-komatsu.png'; this.onerror=function(){this.src='images/mc-komatsu.PNG';}};};};"
           />
         </div>
 
-        <div class="flex-1 text-center sm:text-left">
-          <span class="inline-block bg-brand-red text-white text-[9px] font-bold px-2 py-0.5 rounded tracking-widest uppercase mb-1.5 font-montserrat">Make Some Noise!</span>
-          <h3 class="text-lg sm:text-2xl font-black text-white mb-2 tracking-wide">MC 小松</h3>
-          <p class="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-xl">
-            熱いマイクパフォーマンスで会場のボルテージを最高潮に引き上げます！エントリー車両のアピールタイムも全力で盛り上げますので、富士スピードウェイで一緒に騒ごうぜ！
-          </p>
-        </div>
+        <span class="inline-block bg-brand-red text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full tracking-widest uppercase mb-2 font-montserrat shadow-md">Make Some Noise!</span>
+        <h3 class="text-lg sm:text-2xl font-black text-white mb-2.5 tracking-wide">MC 小松</h3>
+        <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
+          熱いマイクパフォーマンスで会場のボルテージを最高潮に引き上げます！エントリー車両のアピールタイムも全力で盛り上げますので、富士スピードウェイで一緒に騒ごうぜ！
+        </p>
       </div>
     </div>
   </section>
 
   <!-- 会場アクセスセクション -->
-  <section id="venue" class="max-w-5xl mx-auto px-4 py-8">
-    <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl">
+  <section id="venue" class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+    <div class="glass-panel border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
       <div class="h-44 sm:h-64 w-full relative overflow-hidden">
         <img src="images/S__27754596_0.jpg" alt="Fuji Speedway Gymkhana Course" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-black/40"></div>
-        <div class="absolute bottom-3 left-4 sm:bottom-5 sm:left-10">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-[#0e0e13]/35 to-black/30"></div>
+        <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-10">
           <span class="text-brand-red text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase block mb-0.5 sm:mb-1">OFFICIAL VENUE // GYMKHANA COURSE</span>
           <h2 class="text-xl sm:text-3xl md:text-4xl font-black text-white font-headline tracking-wide leading-tight">
             FUJI SPEEDWAY <span class="text-brand-red">GYMKHANA COURSE</span>
@@ -666,14 +712,14 @@
           <button 
             id="copyBtn" 
             onclick="copyAddress()" 
-            class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 active:bg-white/30 text-white text-xs font-bold px-4 py-2.5 rounded-lg border border-white/20 transition cursor-pointer self-start sm:self-auto backdrop-blur-sm whitespace-nowrap"
+            class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-brand-red/20 active:bg-white/30 text-white text-xs font-bold px-4 py-3 rounded-xl border border-white/20 hover:border-brand-red/60 transition cursor-pointer self-start sm:self-auto backdrop-blur-sm whitespace-nowrap"
           >
             <i class="fa-regular fa-copy text-brand-red"></i>
             <span id="copyBtnText">住所をコピーする</span>
           </button>
         </div>
 
-        <div class="w-full h-64 sm:h-96 rounded-2xl overflow-hidden border border-white/10 shadow-inner filter grayscale contrast-125 hover:filter-none transition duration-500">
+        <div class="w-full h-64 sm:h-96 rounded-2xl overflow-hidden border border-white/15 shadow-inner filter grayscale contrast-125 hover:filter-none transition duration-500">
           <iframe 
             title="Fuji Speedway Gymkhana Course Map"
             width="100%" 
@@ -686,14 +732,14 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm text-gray-400">
-          <div class="bg-black/60 p-4 rounded-xl border border-white/10 backdrop-blur-sm">
+          <div class="bg-black/55 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
             <div class="text-white font-bold flex items-center gap-2 mb-1">
               <i class="fa-solid fa-car text-brand-red"></i>
               <span>お車でお越しの方</span>
             </div>
             東名高速道路「大井松田I.C.」または「御殿場I.C.」より約20分。新東名「新御殿場I.C.」より約15分。
           </div>
-          <div class="bg-black/60 p-4 rounded-xl border border-white/10 backdrop-blur-sm">
+          <div class="bg-black/55 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
             <div class="text-white font-bold flex items-center gap-2 mb-1">
               <i class="fa-solid fa-circle-info text-brand-red"></i>
               <span>入場ゲート・ジムカーナコース案内</span>
@@ -706,9 +752,10 @@
   </section>
 
   <!-- 運営事務局 お問い合わせセクション -->
-  <section id="contact" class="max-w-5xl mx-auto px-4 pt-4 pb-14 sm:pb-16">
-    <div class="bg-brand-card border border-brand-red/30 rounded-3xl p-5 sm:p-10 shadow-2xl relative overflow-hidden">
-      <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-brand-red/10 blur-[80px] rounded-full pointer-events-none"></div>
+  <section id="contact" class="max-w-5xl mx-auto px-4 pt-4 pb-16 sm:pb-20">
+    <div class="glass-panel border border-brand-red/40 rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_30px_rgba(255,20,56,0.12)] relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red via-brand-red/50 to-transparent"></div>
+      <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-brand-red/15 blur-[90px] rounded-full pointer-events-none"></div>
 
       <div class="flex items-center gap-2 mb-3 sm:mb-4">
         <span class="w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse"></span>
@@ -737,7 +784,7 @@
           href="https://line.me/R/ti/p/@783ksfzr" 
           target="_blank" 
           rel="noopener noreferrer"
-          class="group flex items-center justify-between bg-[#06C755] hover:bg-[#05b34c] text-white px-4 sm:px-6 py-4 rounded-2xl shadow-xl shadow-[#06C755]/25 hover:shadow-[#06C755]/40 transition-all duration-300 border border-white/20 transform hover:-translate-y-0.5"
+          class="group flex items-center justify-between bg-[#06C755] hover:bg-[#05b34c] text-white px-4 sm:px-6 py-4 rounded-2xl shadow-xl shadow-[#06C755]/25 hover:shadow-[#06C755]/45 transition-all duration-300 border border-white/25 transform hover:-translate-y-0.5"
         >
           <div class="flex items-center gap-3 sm:gap-4">
             <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/20 flex items-center justify-center text-white text-2xl sm:text-3xl shrink-0 group-hover:scale-110 transition duration-300">
@@ -763,7 +810,7 @@
   </section>
 
   <!-- フッター -->
-  <footer class="border-t border-white/10 bg-black/90 py-6 sm:py-8 px-4 text-center text-xs text-gray-500">
+  <footer class="border-t border-white/10 bg-black/95 py-7 sm:py-8 px-4 text-center text-xs text-gray-500">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
       <div class="flex items-center gap-2">
         <img 

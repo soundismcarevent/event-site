@@ -6,7 +6,7 @@
   <title>SCHEDULE | SOUND-ISM 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;500;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,9 +17,9 @@
             brand: {
               red: '#ff1438',
               crimson: '#99001b',
-              dark: '#08080a',
-              card: '#121216',
-              border: '#2a2a35'
+              dark: '#050507',
+              card: '#0e0e13',
+              border: '#24242f'
             }
           },
           fontFamily: {
@@ -34,16 +34,24 @@
   </script>
   <style>
     body {
-      background-color: #08080a;
+      background-color: #050507;
       color: #f3f4f6;
       font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
       word-break: auto-phrase;
     }
-    .halftone-bg {
-      background-image: radial-gradient(rgba(255, 20, 56, 0.15) 1.5px, transparent 1.5px), radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+    .cyber-bg {
+      background-color: #050507;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 20, 56, 0.14) 0%, transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(20, 20, 27, 0.88) 0%, rgba(10, 10, 14, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
     .noise-overlay {
       position: fixed;
@@ -52,7 +60,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 99;
-      opacity: 0.035;
+      opacity: 0.03;
       background: repeating-radial-gradient(#fff 0 0.0001%, #000 0 0.0002%);
       background-size: 200px 200px;
     }
@@ -60,63 +68,70 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="halftone-bg relative min-h-screen selection:bg-brand-red selection:text-white flex flex-col justify-between">
+<body class="cyber-bg relative min-h-screen selection:bg-brand-red selection:text-white flex flex-col justify-between">
 
   <div class="noise-overlay"></div>
 
   <!-- ナビゲーションバー -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/90 border-b border-white/10 px-3 sm:px-8 py-2.5 flex items-center justify-between">
+  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-[#050507]/85 border-b border-white/10 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
     <div class="flex items-center space-x-2 shrink-0">
-      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group">
+      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2.5 group">
         <img 
           src="images/logo.png" 
           alt="SOUND-ISM" 
-          class="h-6 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
+          class="h-6 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           onerror="this.onerror=null; this.src='images/logo.PNG'; this.onerror=function(){this.src='images/logo.jpg'; this.onerror=function(){this.src='images/logo.JPG'; this.onerror=function(){this.src='images/IMG_0394.jpg';}};};"
         />
-        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_10px_rgba(255,20,56,0.5)]">
+        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_12px_rgba(255,20,56,0.6)]">
           2027
         </span>
       </a>
     </div>
     
-    <nav class="flex items-center space-x-3 sm:space-x-5 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
-      <a href="index.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">TOP</a>
-      <a href="news.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">NEWS</a>
-      <a href="price.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">PRICE</a>
-      <a href="entry.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">ENTRY</a>
-      <a href="schedule.html" class="text-brand-red hover:text-white transition whitespace-nowrap">SCHEDULE</a>
+    <nav class="flex items-center space-x-3.5 sm:space-x-6 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
+      <a href="index.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">TOP</a>
+      <a href="news.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">NEWS</a>
+      <a href="price.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">PRICE</a>
+      <a href="entry.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">ENTRY</a>
+      <a href="schedule.html" class="relative py-1 text-brand-red transition whitespace-nowrap">
+        SCHEDULE
+        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-brand-red rounded-full shadow-[0_0_8px_#ff1438]"></span>
+      </a>
     </nav>
   </header>
 
   <!-- メインコンテンツ -->
   <main class="flex-grow pt-28 sm:pt-36 pb-16 px-4 max-w-4xl mx-auto w-full">
-    <div class="border-t border-b border-white/10 py-3 mb-8 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <h1 class="font-headline text-3xl sm:text-4xl tracking-wider text-white">
+    <div class="flex items-end justify-between mb-8 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-8 sm:h-9 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
+        <h1 class="font-headline text-3xl sm:text-4xl md:text-5xl tracking-wider text-white leading-none">
           TIME <span class="text-brand-red">SCHEDULE</span>
         </h1>
       </div>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">EVENT TIMETABLE</span>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">EVENT TIMETABLE</span>
     </div>
 
     <!-- タイムテーブル準備中カード -->
-    <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-4">
-      <div class="w-16 h-16 rounded-full bg-brand-red/10 border border-brand-red/30 flex items-center justify-center mx-auto text-brand-red text-2xl">
+    <div class="glass-panel border border-white/10 rounded-3xl p-8 sm:p-14 shadow-2xl text-center space-y-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-red to-transparent"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-brand-red/10 blur-[80px] rounded-full pointer-events-none"></div>
+
+      <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-red/15 border border-brand-red/40 flex items-center justify-center mx-auto text-brand-red text-2xl sm:text-3xl shadow-[0_0_25px_rgba(255,20,56,0.2)]">
         <i class="fa-regular fa-clock"></i>
       </div>
-      <h2 class="text-2xl sm:text-3xl font-black text-white">TIMETABLE ANNOUNCEMENT SOON</h2>
-      <p class="text-gray-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
+      <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide relative z-10">TIMETABLE ANNOUNCEMENT SOON</h2>
+      <p class="text-gray-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed relative z-10">
         搬入時間、開場時刻、メインステージプログラム等の詳細タイムテーブルは開催日程が近づき次第公開されます。
       </p>
-      <div class="inline-block bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs font-mono text-gray-300">
+      <div class="inline-block bg-black/60 border border-white/15 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-mono text-gray-200 shadow-inner relative z-10">
         開催予定日 : 2027年2月14日 (日)
       </div>
     </div>
   </main>
 
   <!-- フッター -->
-  <footer class="border-t border-white/10 bg-black/90 py-6 sm:py-8 px-4 text-center text-xs text-gray-500">
+  <footer class="border-t border-white/10 bg-black/95 py-7 sm:py-8 px-4 text-center text-xs text-gray-500">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
       <div class="flex items-center gap-2">
         <img 
