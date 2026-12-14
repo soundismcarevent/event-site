@@ -6,7 +6,7 @@
   <title>NEWS | SOUND-ISM 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;500;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;700;900&family=Tourney:ital,wght@1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,9 +17,9 @@
             brand: {
               red: '#ff1438',
               crimson: '#99001b',
-              dark: '#050507',
-              card: '#0e0e13',
-              border: '#24242f'
+              dark: '#08080a',
+              card: '#121216',
+              border: '#2a2a35'
             }
           },
           fontFamily: {
@@ -34,24 +34,16 @@
   </script>
   <style>
     body {
-      background-color: #050507;
+      background-color: #08080a;
       color: #f3f4f6;
       font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
       word-break: auto-phrase;
     }
-    .cyber-bg {
-      background-color: #050507;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(255, 20, 56, 0.14) 0%, transparent 55%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
-    }
-    .glass-panel {
-      background: linear-gradient(145deg, rgba(20, 20, 27, 0.88) 0%, rgba(10, 10, 14, 0.94) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    .halftone-bg {
+      background-image: radial-gradient(rgba(255, 20, 56, 0.15) 1.5px, transparent 1.5px), radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
     }
     .noise-overlay {
       position: fixed;
@@ -60,7 +52,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 99;
-      opacity: 0.03;
+      opacity: 0.035;
       background: repeating-radial-gradient(#fff 0 0.0001%, #000 0 0.0002%);
       background-size: 200px 200px;
     }
@@ -68,73 +60,207 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="cyber-bg relative min-h-screen selection:bg-brand-red selection:text-white flex flex-col justify-between">
+<body class="halftone-bg relative min-h-screen selection:bg-brand-red selection:text-white flex flex-col justify-between">
 
   <div class="noise-overlay"></div>
 
   <!-- ナビゲーションバー -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-[#050507]/85 border-b border-white/10 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
+  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/90 border-b border-white/10 px-3 sm:px-8 py-2.5 flex items-center justify-between">
     <div class="flex items-center space-x-2 shrink-0">
-      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2.5 group">
+      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 group">
         <img 
           src="images/logo.png" 
           alt="SOUND-ISM" 
-          class="h-6 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          class="h-6 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
           onerror="this.onerror=null; this.src='images/logo.PNG'; this.onerror=function(){this.src='images/logo.jpg'; this.onerror=function(){this.src='images/logo.JPG'; this.onerror=function(){this.src='images/IMG_0394.jpg';}};};"
         />
-        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_12px_rgba(255,20,56,0.6)]">
+        <span class="text-brand-red font-tourney text-lg sm:text-2xl font-black italic tracking-wider drop-shadow-[0_0_10px_rgba(255,20,56,0.5)]">
           2027
         </span>
       </a>
     </div>
     
-    <nav class="flex items-center space-x-3.5 sm:space-x-6 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
-      <a href="index.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">TOP</a>
-      <a href="news.html" class="relative py-1 text-brand-red transition whitespace-nowrap">
-        NEWS
-        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-brand-red rounded-full shadow-[0_0_8px_#ff1438]"></span>
-      </a>
-      <a href="price.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">PRICE</a>
-      <a href="entry.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">ENTRY</a>
-      <a href="schedule.html" class="py-1 text-gray-300 hover:text-white transition whitespace-nowrap">SCHEDULE</a>
+    <nav class="flex items-center space-x-3 sm:space-x-5 overflow-x-auto no-scrollbar text-xs sm:text-base font-headline tracking-widest uppercase font-bold pl-3">
+      <a href="index.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">TOP</a>
+      <a href="news.html" class="text-brand-red hover:text-white transition whitespace-nowrap">NEWS</a>
+      <a href="price.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">PRICE</a>
+      <a href="entry.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">ENTRY</a>
+      <a href="schedule.html" class="text-gray-300 hover:text-brand-red transition whitespace-nowrap">SCHEDULE</a>
     </nav>
   </header>
 
   <!-- メインコンテンツ -->
   <main class="flex-grow pt-28 sm:pt-36 pb-16 px-4 max-w-4xl mx-auto w-full">
-    <div class="flex items-end justify-between mb-8 pb-3 border-b border-white/10">
-      <div class="flex items-center gap-3">
-        <span class="w-1.5 h-8 sm:h-9 bg-brand-red rounded-full shadow-[0_0_12px_#ff1438]"></span>
-        <h1 class="font-headline text-3xl sm:text-4xl md:text-5xl tracking-wider text-white leading-none">
+    <div class="border-t border-b border-white/10 py-3 mb-8 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <h1 class="font-headline text-3xl sm:text-4xl tracking-wider text-white">
           <span class="text-brand-red">NEWS</span> & TOPICS
         </h1>
       </div>
-      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest hidden sm:inline">LATEST INFORMATION</span>
+      <span class="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">LATEST INFORMATION</span>
     </div>
 
     <!-- お知らせリスト -->
-    <div class="space-y-5 sm:space-y-6">
+    <div class="space-y-5">
+
+      <!-- 2026.12.15 エントリー開始のお知らせ -->
+      <article class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-brand-red font-mono font-bold text-xs">2026.12.15</span>
+          <span class="bg-brand-red text-white text-[10px] font-black px-2 py-0.5 rounded tracking-widest uppercase">ENTRY OPEN</span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-3">
+          SOUND-ISM 2027 車両エントリー＆出展ブースの受付を開始しました！
+        </h2>
+
+        <p class="text-gray-300 text-xs sm:text-sm leading-relaxed mb-4">
+          お待たせいたしました！2027年2月14日(日) 富士スピードウェイ ジムカーナコースにて開催される「SOUND-ISM 2027」の車両エントリーおよびメーカー・ショップ出展ブースの受付を開始いたしました！<br>
+          メインの「基本エントリー」をはじめ、台数限定の「COOLサウンドバトル」「サウンドバトル」、そして「ミュージックSPL」など、各種オプションエントリーも「ENTRY」ページ内の専用フォームよりお申し込みいただけます。
+        </p>
+
+        <div class="bg-black/50 border border-white/10 rounded-xl p-3.5 sm:p-4 mb-4 text-xs sm:text-sm space-y-1.5">
+          <p class="text-white font-bold">
+            ※ エントリー及び参加費のご入金締切日：<span class="text-brand-red">2027年1月22日 (金)</span>
+          </p>
+          <p class="text-gray-400 text-xs">
+            ※ 車両エントリーおよび台数限定オプション枠は定員に達し次第受付終了となりますので、お早めのお申し込みをお待ちしております。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-4">
+          <a href="price.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-300 hover:text-white transition">
+            <span>料金・注意事項（PRICE）を確認する</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+          <a href="entry.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-red hover:text-white transition group-hover:translate-x-1">
+            <span>エントリーフォーム（ENTRY）はこちら</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2026.12.14 リストバンド着用について（重要） -->
+      <article class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-brand-red font-mono font-bold text-xs">2026.12.14</span>
+          <span class="bg-brand-red text-white text-[10px] font-black px-2 py-0.5 rounded tracking-widest uppercase">IMPORTANT</span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-3">
+          【重要】当日のリストバンド着用による入場・参加者管理について
+        </h2>
+
+        <p class="text-gray-300 text-xs sm:text-sm leading-relaxed mb-4">
+          イベント当日は、エントリー者様および同乗者様の確認・管理を<span class="text-white font-bold">「リストバンド」</span>にて行います。<br>
+          ご来場・ご参加いただく皆様は、下記のルールを必ずご確認いただきますようお願いいたします。
+        </p>
+
+        <div class="bg-black/50 border border-brand-red/40 rounded-xl p-4 mb-4 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-start gap-2 text-white font-bold">
+            <i class="fa-solid fa-circle-exclamation text-brand-red mt-1 shrink-0"></i>
+            <span>会場内ではリストバンドを<span class="text-brand-red underline decoration-brand-red underline-offset-4">必ず着用</span>してください。</span>
+          </div>
+          <div class="flex items-start gap-2 text-gray-200">
+            <i class="fa-solid fa-envelope-open-text text-brand-red mt-1 shrink-0"></i>
+            <span>リストバンドは<span class="text-white font-bold">当日会場にてお渡し、もしくは事前に郵送予定</span>となります。</span>
+          </div>
+          <div class="flex items-start gap-2 text-white font-bold">
+            <i class="fa-solid fa-triangle-exclamation text-brand-red mt-1 shrink-0"></i>
+            <span>着用していない場合は<span class="text-brand-red underline decoration-brand-red underline-offset-4">追加料金をいただきます</span>ので、外したり紛失されたりしないよう十分ご注意ください。</span>
+          </div>
+        </div>
+
+        <div class="text-right">
+          <a href="price.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-red hover:text-white transition group-hover:translate-x-1">
+            <span>料金・注意事項（PRICE）はこちら</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2026.12.14 エントリー内容詳細フライヤー公開 -->
+      <article class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-brand-red font-mono font-bold text-xs">2026.12.14</span>
+          <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase">ENTRY</span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-3">
+          エントリー内容の詳細＆公式フライヤーを公開しました！
+        </h2>
+
+        <p class="text-gray-300 text-xs sm:text-sm leading-relaxed mb-4">
+          2027年2月14日(日) 富士スピードウェイ ジムカーナコースにて開催される「SOUND-ISM 2027」のエントリーコース詳細フライヤーが完成いたしました！<br>
+          メインとなる「基本エントリー」に加え、各種バトル・測定コンテンツ（OPTION）の詳細も記載しております。台数限定のオプション枠もございますので、ぜひお早めにお申し込みください！
+        </p>
+
+        <!-- フライヤー画像エリア（タップで拡大） -->
+        <div class="bg-black/40 p-3 sm:p-5 rounded-xl border border-white/10 mb-4">
+          <div 
+            onclick="openFlyerModal()" 
+            class="relative max-w-xl mx-auto overflow-hidden rounded-xl border border-white/15 shadow-2xl cursor-pointer group/img"
+          >
+            <img 
+              id="flyer-thumb"
+              src="images/Flyer2.jpg" 
+              alt="SOUND-ISM 2027 エントリー内容詳細フライヤー" 
+              class="w-full h-auto block object-contain group-hover/img:scale-[1.01] transition duration-300"
+              onerror="this.onerror=null; this.src='images/Flyer2.JPG'; this.onerror=function(){this.src='images/flyer2.jpg'; this.onerror=function(){this.src='images/flyer2.png'; this.onerror=function(){this.src='images/Flyer2.PNG';}};};"
+            />
+            <div class="absolute bottom-3 right-3 bg-black/80 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5 shadow-lg">
+              <i class="fa-solid fa-magnifying-glass-plus text-brand-red"></i>
+              <span>タップで拡大表示</span>
+            </div>
+          </div>
+
+          <!-- フライヤー要点まとめ -->
+          <div class="max-w-xl mx-auto mt-4 pt-4 border-t border-white/10 space-y-2 text-xs text-gray-300 leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded">基本エントリー</span>
+              <span class="text-white font-bold">10,000円（フリータイム制 ／ IN-CAR・カスタムオーディオミーティング参加可）</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-white/15 text-white text-[10px] font-bold px-2 py-0.5 rounded">OPTION（各5,000円）</span>
+              <span>COOL サウンドバトル（台数限定）／ サウンドバトル（台数限定）／ ミュージック SPL</span>
+            </div>
+            <p class="text-[11px] text-gray-400">
+              ※ オプションをご希望の方も、まずは基本エントリーのお申し込みが必要です。
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-4">
+          <a href="price.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-300 hover:text-white transition">
+            <span>料金一覧（PRICE）を見る</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+          <a href="entry.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-red hover:text-white transition group-hover:translate-x-1">
+            <span>エントリー申し込みはこちら</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </article>
 
       <!-- 2026.11.27 前回大会 チャンピオン紹介（統一枠・ポップVer.） -->
-      <article class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden group">
-        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-amber-400 via-brand-red to-transparent"></div>
-        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+      <article class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="text-brand-red font-mono font-bold text-xs">2026.11.27</span>
-          <span class="inline-flex items-center gap-1 bg-amber-400 text-black text-[10px] font-black px-2.5 py-0.5 rounded-md tracking-widest uppercase shadow-sm">
+          <span class="inline-flex items-center gap-1 bg-amber-400 text-black text-[10px] font-black px-2 py-0.5 rounded tracking-widest uppercase">
             <i class="fa-solid fa-crown text-[9px]"></i>
             <span>CHAMPION</span>
           </span>
         </div>
 
-        <h2 class="text-lg sm:text-xl font-bold text-white mb-3.5 flex flex-wrap items-center gap-2">
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-3 flex flex-wrap items-center gap-2">
           <span>前回大会のチャンピオン車両をご紹介！</span>
           <span class="text-amber-400 text-sm sm:text-base">【オーナー：サブロー 様】</span>
         </h2>
 
-        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 bg-black/50 p-4 sm:p-5 rounded-2xl border border-white/10 mb-4">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 bg-black/40 p-4 rounded-xl border border-white/5 mb-4">
           <!-- 写真＋ポップなステッカー風バッジ -->
           <div class="relative w-full sm:w-52 shrink-0">
-            <div class="overflow-hidden rounded-xl border border-white/20 bg-black/60 shadow-xl">
+            <div class="overflow-hidden rounded-xl border border-white/15 bg-black/60 shadow-lg">
               <img 
                 src="images/S__28991552.jpg" 
                 alt="前回大会 チャンピオン サブロー様" 
@@ -172,11 +298,10 @@
       </article>
 
       <!-- 2026.11.02 ENTRY PRICE 公開 -->
-      <article class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden group">
-        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent opacity-60 group-hover:opacity-100 transition"></div>
-        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+      <article class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="text-brand-red font-mono font-bold text-xs">2026.11.02</span>
-          <span class="bg-brand-red text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md tracking-widest uppercase">INFO</span>
+          <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase">INFO</span>
         </div>
         <h2 class="text-lg sm:text-xl font-bold text-white mb-2">各種エントリー＆入場料金（PRICE）を公開しました</h2>
         <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">
@@ -191,16 +316,15 @@
       </article>
 
       <!-- 2026.11.01 出店情報 -->
-      <article class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden group">
-        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent opacity-60 group-hover:opacity-100 transition"></div>
-        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+      <article class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="text-brand-red font-mono font-bold text-xs">2026.11.01</span>
-          <span class="bg-brand-red text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md tracking-widest uppercase">INFO</span>
+          <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase">INFO</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-white mb-3.5">出店情報を公開しました</h2>
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-3">出店情報を公開しました</h2>
         
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-black/50 p-4 sm:p-5 rounded-2xl border border-white/10 mb-3.5">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1 shrink-0 flex items-center justify-center border-2 border-brand-red/50 shadow-lg">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-black/40 p-4 rounded-xl border border-white/5 mb-3">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1 shrink-0 flex items-center justify-center border border-white/80">
             <img 
               src="images/booth-miyavi.png" 
               alt="炭焼き酒場 雅（MIYAVI）" 
@@ -226,11 +350,10 @@
       </article>
 
       <!-- 2026.10.30 公式サイト公開 -->
-      <article class="glass-panel border border-white/10 hover:border-brand-red/60 transition-all duration-300 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden group">
-        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-red/70 to-transparent opacity-60 group-hover:opacity-100 transition"></div>
-        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+      <article class="bg-brand-card border border-brand-border hover:border-brand-red/60 transition duration-300 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden group">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="text-brand-red font-mono font-bold text-xs">2026.10.30</span>
-          <span class="bg-brand-red text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md tracking-widest uppercase">INFO</span>
+          <span class="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-widest uppercase">INFO</span>
         </div>
         <h2 class="text-lg sm:text-xl font-bold text-white mb-2">SOUND-ISM 2027 公式サイトを公開しました</h2>
         <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
@@ -241,8 +364,32 @@
     </div>
   </main>
 
+  <!-- フライヤー拡大表示モーダル -->
+  <div 
+    id="flyer-modal" 
+    onclick="closeFlyerModal()" 
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6"
+  >
+    <button 
+      type="button"
+      onclick="closeFlyerModal()" 
+      aria-label="閉じる"
+      class="fixed top-4 right-4 z-[101] w-10 h-10 rounded-full bg-white/15 hover:bg-brand-red text-white flex items-center justify-center text-lg border border-white/25 transition cursor-pointer"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div onclick="event.stopPropagation()" class="max-w-3xl w-full max-h-[90vh] overflow-auto rounded-2xl border border-white/20 shadow-2xl">
+      <img 
+        id="flyer-modal-img" 
+        src="images/Flyer2.jpg" 
+        alt="SOUND-ISM 2027 エントリー内容詳細フライヤー" 
+        class="w-full h-auto block"
+      />
+    </div>
+  </div>
+
   <!-- フッター -->
-  <footer class="border-t border-white/10 bg-black/95 py-7 sm:py-8 px-4 text-center text-xs text-gray-500">
+  <footer class="border-t border-white/10 bg-black/90 py-6 sm:py-8 px-4 text-center text-xs text-gray-500">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
       <div class="flex items-center gap-2">
         <img 
@@ -256,6 +403,29 @@
       <p class="text-[11px] sm:text-xs">© 2027 SOUND-ISM PROJECT. ALL RIGHTS RESERVED.</p>
     </div>
   </footer>
+
+  <script>
+    function openFlyerModal() {
+      const thumb = document.getElementById('flyer-thumb');
+      const modal = document.getElementById('flyer-modal');
+      const modalImg = document.getElementById('flyer-modal-img');
+      if (thumb && modal && modalImg) {
+        modalImg.src = thumb.currentSrc || thumb.src;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeFlyerModal() {
+      const modal = document.getElementById('flyer-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+  </script>
 
 </body>
 </html>
